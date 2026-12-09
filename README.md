@@ -4,7 +4,7 @@ Built with **Node.js**, **Next.js 14 (Static Export)**, **React**, **TypeScript*
 
 ## Pre-Configured Profile Details
 - **Name:** Abhinav P Ajith
-- **Education:** B.Tech in Electronics and Communication Engineering, Amrita Vishwa Vidyapeetham, Bengaluru (CGPA: 8.06/10)
+- **Education:** B.Tech in Electronics and Communication Engineering, Amrita Vishwa Vidyapeetham, Bengaluru
 - **GitHub:** https://github.com/abhinavpajith
 - **LinkedIn:** https://www.linkedin.com/in/abhinav-p-ajith-945042289
 - **Email:** abhinavachus@gmail.com

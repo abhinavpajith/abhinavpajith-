@@ -1,0 +1,932 @@
+export type ProjectCategory =
+  | "All Projects"
+  | "AI / ML"
+  | "Embedded Systems"
+  | "FPGA / Digital Design"
+  | "Software / Data Engineering"
+  | "Agentic AI"
+  | "Research";
+
+export interface BenchmarkRow {
+  metric: string;
+  result: string;
+}
+
+export interface ProjectCaseStudy {
+  overview: string;
+  problemStatement: string;
+  motivation: string;
+  proposedSolution: string;
+  technicalArchitecture: string[];
+  implementationDetails: string[];
+  technologiesUsed: string[];
+  resultsAndEvaluation: string[];
+  myContribution: string;
+  challengesAndLearning: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  number: string;
+  title: string;
+  shortTitle: string;
+  period: string;
+  status: string;
+  role?: string;
+  publication?: string;
+  tier: "featured" | "ai-research" | "embedded-cv";
+  categoryLabel: string;
+  categories: Exclude<ProjectCategory, "All Projects">[];
+  shortDescription: string;
+  technologies: string[];
+  keyResults: string[];
+  diagramType:
+    | "fmcw-radar"
+    | "handwritten-circuit"
+    | "bird-migration"
+    | "esp32-gesture"
+    | "viola-jones"
+    | "payment-reconciliation"
+    | "entity-resolution"
+    | "multi-agent-travel";
+  benchmarkTable?: {
+    disclaimer: string;
+    rows: BenchmarkRow[];
+  };
+  referenceRepo?: {
+    url: string;
+    note: string;
+  };
+  implementationStatusNote?: {
+    implemented: string[];
+    plannedOrInProgress: string[];
+  };
+  caseStudy: ProjectCaseStudy;
+}
+
+export interface ExperienceItem {
+  id: string;
+  number: string;
+  organisation: string;
+  role: string;
+  period: string;
+  type: string;
+  summary: string;
+  responsibilities: string[];
+  technicalExposure: string[];
+}
+
+export interface PublicationItem {
+  id: string;
+  number: string;
+  title: string;
+  conference: string;
+  year: string;
+  researchArea: string;
+  abstract: string;
+  contribution: string;
+  publicationLink?: string;
+}
+
+export interface SkillCategory {
+  title: string;
+  subtitle: string;
+  skills: { name: string; tag?: string }[];
+}
+
+export interface LeadershipItem {
+  title: string;
+  role: string;
+  organisation?: string;
+  highlights: string[];
+}
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export const PORTFOLIO_CONFIG = {
+  name: "Abhinav P Ajith",
+  shortMonogram: "APA",
+  headlineRole:
+    "Electronics & Communication Engineer | AI/ML | Embedded Systems | Software & Automation | Data Systems",
+  education: {
+    degree: "Bachelor of Technology in Electronics and Communication Engineering",
+    institution: "Amrita Vishwa Vidyapeetham, Bengaluru",
+    cgpa: "8.06 / 10",
+    standing: "Final-year undergraduate student",
+  },
+  location: "India",
+  availability:
+    "Open to opportunities in Bengaluru and Hyderabad, including suitable internships, graduate roles and entry-level engineering positions.",
+  email: "abhinavachus@gmail.com",
+  github: "https://github.com/abhinavpajith",
+  linkedin: "https://www.linkedin.com/in/abhinav-p-ajith-945042289",
+  resumePdfPath: `${basePath}/resume.pdf`,
+};
+
+export const HERO_DATA = {
+  eyebrow: "HELLO, WORLD! I'M AN ENGINEER.",
+  headline: "Curiosity in. Engineering out.",
+  subheadline: "Exploring systems. Connecting ideas. Building solutions.",
+  intro:
+    "I'm an Electronics and Communication Engineering student exploring the intersection of electronics, artificial intelligence and software systems. From FPGA-based signal processing to distributed data pipelines, I enjoy understanding how things work and turning technical ideas into practical engineering solutions.",
+  focusAreas: [
+    {
+      title: "AI & Machine Learning",
+      detail: "Computer vision, predictive modeling, and multi-agent LLM orchestration.",
+    },
+    {
+      title: "Embedded Systems & Digital Design",
+      detail: "FPGA HLS/RTL pipelines, microcontrollers, and hardware-software validation.",
+    },
+    {
+      title: "Software Engineering & Automation",
+      detail: "Linux system testing, workflow automation, and structured backend services.",
+    },
+    {
+      title: "Data & Distributed Systems",
+      detail: "Event-driven streaming, analytical lakehouses, and entity resolution.",
+    },
+  ],
+};
+
+export const ABOUT_DATA = {
+  title: "Curiosity has always been my starting point.",
+  paragraphs: [
+    "My engineering journey is driven by curiosity. An ordinary observation can turn into a technical question. That question can lead to research, experimentation and eventually a project.",
+    "I enjoy exploring how different systems work, understanding the relationship between hardware and software and discovering how individual components combine to create something meaningful.",
+    "My projects have allowed me to explore different domains, from radar signal processing and embedded electronics to machine learning, financial systems and distributed computing. I like learning unfamiliar technologies, experimenting with ideas, debugging problems and understanding why something works the way it does.",
+    "Beyond engineering, I enjoy meaningful conversations, humour, exploring new experiences and working with people who have different perspectives.",
+  ],
+  approachSteps: [
+    { step: "01", label: "Understand the problem" },
+    { step: "02", label: "Explore the possibilities" },
+    { step: "03", label: "Build the system" },
+    { step: "04", label: "Test what actually works" },
+  ],
+};
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: "nuvia",
+    number: "01",
+    organisation: "Nuvia",
+    role: "Programming & Automation Intern",
+    period: "September 2026 – Present",
+    type: "System-Level Engineering & Testing",
+    summary:
+      "Currently working in the area of programming, automation and system architecture testing in a Linux/server environment.",
+    responsibilities: [
+      "Executing architecture-level test cases.",
+      "Testing expected system behaviour.",
+      "Monitoring system variables during execution.",
+      "Collecting and analysing output logs.",
+      "Documenting test observations and results.",
+      "Investigating unexpected behaviour.",
+      "Working with Linux/server environments.",
+      "Supporting testing and automation workflows.",
+    ],
+    technicalExposure: [
+      "Linux",
+      "Programming",
+      "System Testing",
+      "Automation",
+      "Log Analysis",
+      "Architecture Validation",
+    ],
+  },
+  {
+    id: "amedha-servo-drives",
+    number: "02",
+    organisation: "Amedha Servo Drives",
+    role: "Quality Engineering Intern",
+    period: "December 2025 – July 2026",
+    type: "Quality Engineering, Validation & Process Verification",
+    summary:
+      "Worked on quality engineering, testing, validation and structured engineering processes across hardware-software verification workflows.",
+    responsibilities: [
+      "Performing verification, testing, and quality validation checks against engineering specifications.",
+      "Executing structured test procedures and documenting quality observations and compliance records.",
+      "Troubleshooting functional anomalies and supporting root-cause analysis during testing cycles.",
+      "Collaborating with engineering teams to maintain consistency across testing and validation workflows.",
+    ],
+    technicalExposure: [
+      "Quality Engineering",
+      "System Testing",
+      "Validation Workflows",
+      "Troubleshooting",
+      "Engineering Documentation",
+    ],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "payment-reconciliation",
+    number: "06",
+    title: "Payment Reconciliation and Distributed Data Processing Architecture",
+    shortTitle: "Distributed Payment Reconciliation Architecture",
+    period: "September 2026 – Present",
+    status: "Ongoing",
+    tier: "featured",
+    categoryLabel: "FinTech | Data Engineering | Distributed Systems",
+    categories: ["Software / Data Engineering"],
+    shortDescription:
+      "Event-driven distributed payment reconciliation pipeline ingesting gateway webhooks through Kafka and Avro into Apache Iceberg and Trino to detect settlement mismatches, missing records, and fee discrepancies.",
+    technologies: [
+      "Python",
+      "Kafka",
+      "Apache Avro",
+      "Apache Iceberg",
+      "Trino",
+      "SQL",
+      "Linux",
+      "Webhooks",
+      "Distributed Systems",
+    ],
+    keyResults: [
+      "~13.3 million transactions processed in development benchmarks",
+      "224,237 messages/sec Kafka producer throughput (dev benchmark)",
+      "89.98% end-to-end reconciliation rate in benchmark runs",
+    ],
+    diagramType: "payment-reconciliation",
+    benchmarkTable: {
+      disclaimer:
+        "Note: The figures below are reported development benchmarks captured during controlled system testing, not production-scale deployment claims.",
+      rows: [
+        { metric: "Transactions processed", result: "~13.3 million" },
+        { metric: "Kafka producer throughput", result: "224,237 messages/sec" },
+        { metric: "Kafka-to-Iceberg ingestion", result: "12,832 rows/sec" },
+        { metric: "Benchmark mix gate", result: "94.71%" },
+        { metric: "End-to-end reconciliation", result: "89.98%" },
+      ],
+    },
+    caseStudy: {
+      overview:
+        "Designed and developed a distributed payment reconciliation architecture that processes gateway events and bank settlement records, validates transaction amounts, and identifies discrepancies across asynchronous financial ledgers.",
+      problemStatement:
+        "Every digital payment generates records across multiple independent systems. A payment gateway may report collecting ₹1,000, while the bank settlement record shows ₹976.40 after deductions such as MDR and GST. Without automated reconciliation, missing transactions, duplicate records, amount mismatches, settlement delays, and incorrect deductions remain undetected.",
+      motivation:
+        "Financial ledger accuracy requires deterministic validation across high-throughput, failure-prone event streams where retries, schema changes, and partial settlements occur routinely.",
+      proposedSolution:
+        "Build a decoupled, schema-enforced streaming pipeline using webhooks, Apache Kafka, Avro, Apache Iceberg, and Trino paired with a reconciliation engine that explicitly models MDR and GST deductions and flags exceptions for investigation.",
+      technicalArchitecture: [
+        "1. Webhook Ingestion: Receives payment gateway events, parses incoming transaction payloads, and validates structural integrity.",
+        "2. Kafka Event Streaming: Publishes validated payment events to partitioned Kafka topics processed by consumer groups.",
+        "3. Avro Schema Management: Enforces structured event serialization using schema IDs, compatibility rules, and controlled schema evolution.",
+        "4. Reliability Mechanisms: Implements retry handling, dead-letter queues (DLQ), idempotency keys, duplicate suppression, supervisor-loop concepts, and failure monitoring.",
+        "5. Data Ingestion & Storage: Streams validated records into Apache Iceberg tables for structured analytical storage.",
+        "6. Query & Reconciliation Engine: Queries records via Trino and SQL, comparing gateway values against bank settlements while accounting for MDR and GST.",
+      ],
+      implementationDetails: [
+        "Implemented Python producers and consumers with idempotent state checks to avoid double-counting retried webhook deliveries.",
+        "Configured Avro schema validation prior to analytical sink commits so malformed payloads route cleanly to dead-letter queues.",
+        "Authored SQL reconciliation queries in Trino to classify records into matched settlements, missing transactions, duplicates, fee/tax variances, and manual investigation queues.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "Apache Kafka",
+        "Apache Avro",
+        "Apache Iceberg",
+        "Trino",
+        "SQL",
+        "Linux",
+        "Webhooks",
+        "Distributed Systems",
+      ],
+      resultsAndEvaluation: [
+        "Processed ~13.3 million transactions in development benchmark runs.",
+        "Recorded 224,237 messages/sec Kafka producer throughput and 12,832 rows/sec Kafka-to-Iceberg ingestion in development benchmarks.",
+        "Achieved 94.71% benchmark mix gate and 89.98% end-to-end reconciliation in controlled testing.",
+      ],
+      myContribution:
+        "End-to-end architecture design, streaming pipeline implementation, schema validation workflow, reconciliation logic, and benchmark instrumentation.",
+      challengesAndLearning:
+        "Balancing ingestion throughput with strict idempotency and schema evolution taught practical lessons in backpressure handling, dead-letter isolation, and financial rounding/deduction modeling.",
+    },
+  },
+  {
+    id: "fpga-fmcw-radar",
+    number: "01",
+    title: "FPGA-Based Range-Doppler Frequency Spectrum Mapping for FMCW Radar Applications",
+    shortTitle: "FPGA Range-Doppler Processing for FMCW Radar",
+    period: "September 2025 – May 2026",
+    status: "Completed and Published",
+    publication: "ICETCI 2026",
+    tier: "featured",
+    categoryLabel: "FPGA | Embedded Systems | Digital Signal Processing",
+    categories: ["FPGA / Digital Design", "Embedded Systems", "Research"],
+    shortDescription:
+      "Hardware-accelerated Range-Doppler frequency spectrum mapping pipeline for FMCW radar on Xilinx ZCU104 using High-Level Synthesis (HLS), Verilog RTL, AXI-Stream interconnects, and CFAR detection.",
+    technologies: [
+      "C",
+      "C for HLS",
+      "Verilog",
+      "Xilinx Vivado",
+      "ZCU104",
+      "FFT",
+      "FPGA",
+      "AXI",
+      "CFAR",
+    ],
+    keyResults: [
+      "Approximately 2× faster computation over sequential baseline",
+      "More than 90% resource efficiency reported in project evaluation",
+      "Published at ICETCI 2026",
+    ],
+    diagramType: "fmcw-radar",
+    caseStudy: {
+      overview:
+        "Implemented an FPGA-based Range-Doppler frequency spectrum mapping architecture for FMCW radar applications using High-Level Synthesis and RTL design, comparing sequential and hardware-optimised architectures.",
+      problemStatement:
+        "FMCW radar systems generate continuous beat-frequency signal data that must undergo 2D spectral transformation and thresholding to determine target distance and relative velocity. Traditional sequential processing architectures introduce computational latency and limit real-time processing performance.",
+      motivation:
+        "Exploring how hardware-level parallelism, pipelining, and dataflow scheduling on an FPGA can accelerate multi-stage radar signal processing compared to sequential execution.",
+      proposedSolution:
+        "Design and evaluate two FPGA architectures on the Xilinx ZCU104 platform—a five-stage mono-channel sequential baseline (Architecture A1) and a PIPELINE/DATAFLOW-optimised architecture (Architecture A2)—integrating 1D/2D FFT and CFAR target detection over AXI-Stream.",
+      technicalArchitecture: [
+        "Architecture A1 (Five-Stage Mono-Channel Baseline): Sequential baseline implementing the core radar signal-processing pipeline to profile stage-by-stage latency.",
+        "Architecture A2 (Optimised Architecture): Applies HLS PIPELINE and DATAFLOW pragmas to enable concurrent stage execution and hardware-level acceleration.",
+        "System Integration: Connects HLS IP blocks with Verilog RTL wrappers via Vivado IP Integrator using AXI Interconnect and AXI-Stream interfaces on ZCU104.",
+      ],
+      implementationDetails: [
+        "Developed 1D FFT (range compression) and 2D FFT (Doppler velocity spectrum) processing blocks in C for HLS.",
+        "Integrated Constant False Alarm Rate (CFAR) thresholding logic for adaptive target detection.",
+        "Configured AXI interconnect and AXI-Stream data movement in Xilinx Vivado IP Integrator targeting the ZCU104 board.",
+        "Evaluated timing, latency, and hardware resource utilisation between Architecture A1 and Architecture A2.",
+      ],
+      technologiesUsed: [
+        "C",
+        "C for HLS",
+        "Verilog RTL",
+        "Xilinx Vivado",
+        "ZCU104 FPGA",
+        "1D/2D FFT",
+        "AXI / AXI-Stream",
+        "CFAR",
+      ],
+      resultsAndEvaluation: [
+        "Achieved approximately 2× faster computation with the optimised PIPELINE/DATAFLOW architecture compared to the sequential baseline.",
+        "Reported more than 90% resource efficiency in the project evaluation.",
+        "Research findings accepted and published at ICETCI 2026.",
+      ],
+      myContribution:
+        "Designed and implemented the HLS signal-processing kernels, integrated Verilog RTL and AXI-Stream interfaces in Vivado, benchmarked Architecture A1 vs. A2, and co-authored the ICETCI 2026 paper.",
+      challengesAndLearning:
+        "Managing streaming data dependencies across 1D and 2D FFT stages under DATAFLOW constraints highlighted how memory partitioning and AXI-Stream backpressure directly govern hardware throughput.",
+    },
+  },
+  {
+    id: "borrower-entity-resolution",
+    number: "07",
+    title: "Borrower Entity Resolution Across Fragmented Credit Bureau Records",
+    shortTitle: "Borrower Entity Resolution Engine",
+    period: "October 2026 – Present",
+    status: "In Development",
+    tier: "featured",
+    categoryLabel: "FinTech | Data Engineering | Entity Resolution",
+    categories: ["Software / Data Engineering", "AI / ML"],
+    shortDescription:
+      "Probabilistic and deterministic record-linkage pipeline designed to consolidate inconsistent borrower identities across fragmented credit bureau pulls into traceable unified borrower profiles.",
+    technologies: [
+      "Python",
+      "Record Linkage",
+      "RapidFuzz",
+      "PostgreSQL",
+      "FastAPI",
+      "Data Normalisation",
+      "Probabilistic Matching",
+    ],
+    keyResults: [
+      "7-stage normalisation, blocking, scoring, and resolution workflow",
+      "Audit-friendly classification: Match, Non-match, and Manual Review",
+      "Maintains lineage back to raw source bureau records",
+    ],
+    diagramType: "entity-resolution",
+    referenceRepo: {
+      url: "https://github.com/dedupeio/dedupe",
+      note: "External open-source reference repository studied for probabilistic deduplication concepts — not my own implementation.",
+    },
+    implementationStatusNote: {
+      implemented: [
+        "Schema design for multi-source borrower records and lineage metadata.",
+        "Field normalisation rules for names, addresses, and formatting variations.",
+        "Initial fuzzy string similarity experimentation using RapidFuzz.",
+      ],
+      plannedOrInProgress: [
+        "Blocking key optimisation to reduce pairwise comparison complexity at scale.",
+        "Calibrated probabilistic scoring thresholds and manual-review queue routing.",
+        "PostgreSQL persistence layer and FastAPI resolution endpoints.",
+      ],
+    },
+    caseStudy: {
+      overview:
+        "Developing an entity-resolution system to identify potentially matching borrower records across fragmented financial datasets and consolidate them into unified, traceable borrower profiles.",
+      problemStatement:
+        "A borrower frequently appears across multiple credit bureau pulls with variations in spelling, initials, address formatting, and secondary identifiers. Exact string matching misses legitimate links, producing fragmented borrower profiles and duplicate credit identities.",
+      motivation:
+        "Accurate credit assessment and deduplication in financial systems depend on resolving noisy real-world identity records without falsely merging distinct individuals.",
+      proposedSolution:
+        "Implement a multi-stage entity-resolution workflow combining domain-specific field normalisation, candidate blocking, multi-attribute fuzzy similarity comparison, and threshold-based deterministic/probabilistic classification.",
+      technicalArchitecture: [
+        "1. Data Ingestion: Collects structured borrower records and validates incoming schema fields.",
+        "2. Normalisation: Standardises names, cleans addresses, resolves abbreviations, and handles spelling variations.",
+        "3. Blocking: Groups candidate records sharing blocking keys to avoid quadratic all-pairs comparisons.",
+        "4. Record Comparison: Computes multi-attribute similarity scores using fuzzy string matching.",
+        "5. Entity Resolution & Classification: Applies deterministic rules and probabilistic confidence thresholds to classify pairs into Match, Non-match, or Requires Manual Review.",
+        "6. Unified Identity: Consolidates matched records while preserving full traceability to source records.",
+      ],
+      implementationDetails: [
+        "Building normalisation pipelines in Python to clean noisy name and address tokens prior to comparison.",
+        "Evaluating RapidFuzz string similarity metrics alongside record-linkage scoring strategies.",
+        "Designing PostgreSQL relational schemas and FastAPI interfaces for querying unified borrower clusters and audit trails.",
+        "Studied dedupeio/dedupe as an external reference implementation for active-learning and probabilistic entity linkage concepts.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "Record Linkage",
+        "RapidFuzz",
+        "PostgreSQL",
+        "FastAPI",
+        "Probabilistic Matching",
+      ],
+      resultsAndEvaluation: [
+        "System is actively in development; initial normalisation and fuzzy similarity modules are implemented while end-to-end threshold calibration and API integration are in progress.",
+      ],
+      myContribution:
+        "Designing the 7-stage resolution architecture, building Python normalisation and similarity scoring prototypes, and structuring the PostgreSQL/FastAPI service design.",
+      challengesAndLearning:
+        "Tuning blocking keys and similarity thresholds requires careful trade-offs between recall (catching noisy spelling variations) and precision (preventing false merges between family members sharing addresses).",
+    },
+  },
+  {
+    id: "multi-agent-travel-planner",
+    number: "08",
+    title: "AI-Powered Multi-Agent Travel Planning System",
+    shortTitle: "Multi-Agent Travel Planning Platform",
+    period: "2026 – Present",
+    status: "In Development",
+    role: "Team Leader, 5-member team",
+    tier: "featured",
+    categoryLabel: "Generative AI | Agentic AI | Multi-Agent Systems",
+    categories: ["Agentic AI", "AI / ML", "Software / Data Engineering"],
+    shortDescription:
+      "Hub-and-spoke multi-agent orchestration platform where a central Travel Coordinator aligns 11 specialised domain agents—covering flights, hotels, budgets, visas, weather, safety, and local transport—into a single conflict-checked itinerary.",
+    technologies: [
+      "Python",
+      "LangGraph",
+      "LLM Integration",
+      "Multi-Agent Orchestration",
+      "Shared State",
+      "Tool Calling",
+      "MCP Integrations",
+      "Playwright",
+    ],
+    keyResults: [
+      "12-agent hub-and-spoke architecture led by a central Travel Coordinator",
+      "Leading a 5-member engineering team across architecture and agent integration",
+      "Incorporates shared state, conflict detection, and human-in-the-loop validation",
+    ],
+    diagramType: "multi-agent-travel",
+    implementationStatusNote: {
+      implemented: [
+        "System architecture blueprint, shared state schema, and LangGraph orchestration graph.",
+        "Core Travel Coordinator delegation logic and initial specialised agent prototypes.",
+      ],
+      plannedOrInProgress: [
+        "Full integration of all 11 domain agents with live tool calling and MCP connectors.",
+        "Automated Playwright browser data collection workflows and budget/schedule conflict resolution.",
+        "Human-in-the-loop approval checkpoints prior to final itinerary consolidation.",
+      ],
+    },
+    caseStudy: {
+      overview:
+        "Developing an AI-powered multi-agent travel planning platform where 11 specialised agents collaborate under a central Travel Coordinator to generate consistent, budget-aligned travel itineraries.",
+      problemStatement:
+        "Travel planning requires coordinating interdependent constraints across destinations, flights, hotels, budgets, weather, visas, food, activities, safety, packing, and local transportation. Conventional platforms present disconnected search results, leaving users to manually resolve schedule and budget conflicts.",
+      motivation:
+        "Exploring structured multi-agent orchestration with shared state and explicit conflict resolution rather than relying on a single monolithic prompt.",
+      proposedSolution:
+        "Architect a hub-and-spoke LangGraph system where a central Travel Coordinator decomposes user requirements, dispatches parallel tasks to 11 domain agents, validates cross-agent constraints, and incorporates human-in-the-loop review.",
+      technicalArchitecture: [
+        "Central Hub — Travel Coordinator Agent: Parses user intent, maintains shared travel state, assigns tasks, resolves cross-agent conflicts, and compiles the final itinerary.",
+        "Logistics & Compliance Agents: Flight Agent, Hotel Agent, Local Transport Agent, and Visa Agent.",
+        "Context & Experience Agents: Destination Agent, Weather Agent, Activities Agent, Food Agent, Packing Agent, Safety Agent, and Budget Agent.",
+        "Execution Layer: LangGraph shared state, tool calling, MCP integrations, Playwright browser automation, and human-in-the-loop validation.",
+      ],
+      implementationDetails: [
+        "Defined typed shared-state structures in Python and LangGraph so specialist agents read and update structured itinerary segments without overwriting peer outputs.",
+        "Designed conflict-detection rules allowing the Budget Agent and Weather Agent to flag infeasible plans back to the Travel Coordinator.",
+        "Coordinating a 5-member team across agent modules, tool integrations, and validation workflows.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "LangGraph",
+        "LLMs",
+        "Multi-Agent Orchestration",
+        "Tool Calling",
+        "MCP Integrations",
+        "Playwright",
+        "Human-in-the-Loop",
+      ],
+      resultsAndEvaluation: [
+        "Project is actively in development; core coordinator orchestration and agent interfaces are built while full tool integrations, Playwright workflows, and end-to-end conflict resolution are under active development.",
+      ],
+      myContribution:
+        "Serving as Team Leader of the 5-member team; leading system architecture design, LangGraph shared-state coordination, and integration across all agent modules.",
+      challengesAndLearning:
+        "Coordinating 11 specialist agents requires strict state boundaries and deterministic conflict-resolution passes so parallel agent outputs remain consistent with total budget and transit timing.",
+    },
+  },
+  {
+    id: "bird-migration-prediction",
+    number: "03",
+    title: "AI-Driven Prediction of Bird Migration Paths Under the Influence of RF Exposure and Climate Change",
+    shortTitle: "Bird Migration Prediction (RF & Climate)",
+    period: "November 2024 – January 2025",
+    status: "Completed and Published",
+    publication: "COACONS 2025",
+    tier: "ai-research",
+    categoryLabel: "Machine Learning | Research | RF and Environmental Analysis",
+    categories: ["AI / ML", "Research"],
+    shortDescription:
+      "Machine-learning analysis investigating geographical migration trajectories of barnacle geese alongside climate variables and RF exposure context using MLP and Linear Regression models.",
+    technologies: [
+      "Python",
+      "MLP",
+      "Linear Regression",
+      "Machine Learning",
+      "NumPy",
+      "Matplotlib",
+      "Cartopy",
+    ],
+    keyResults: [
+      "Longitude prediction error: 0.97%",
+      "Latitude prediction error: 0.36%",
+      "Published at COACONS 2025",
+    ],
+    diagramType: "bird-migration",
+    caseStudy: {
+      overview:
+        "Developed a machine-learning-based prediction approach to analyse geographical migration patterns of barnacle geese and investigate environmental, climate-related, and RF exposure relationships.",
+      problemStatement:
+        "Avian migration routes respond to shifting environmental conditions, geographical cues, and climate-related variables. Modeling spatial trajectories across varying environmental contexts requires combining geospatial data analysis with predictive machine learning.",
+      motivation:
+        "Combining an interest in electromagnetic/RF environments with environmental data science to explore whether regression and neural network models can accurately track migratory coordinate shifts.",
+      proposedSolution:
+        "Preprocess historical barnacle goose migration datasets alongside environmental variables, train Multi-Layer Perceptron (MLP) and Linear Regression models for coordinate prediction, and visualise predicted vs. reference paths geographically using Cartopy.",
+      technicalArchitecture: [
+        "1. Geospatial & Environmental Data Ingestion: Combines migration coordinate records with climate variables and RF exposure context.",
+        "2. Numerical Preprocessing: Cleans and structures spatial features using NumPy.",
+        "3. Predictive Modeling: Evaluates Linear Regression baselines against Multi-Layer Perceptron (MLP) models for latitude and longitude estimation.",
+        "4. Geospatial Visualisation: Maps predicted trajectories against reference migration paths using Cartopy and Matplotlib.",
+      ],
+      implementationDetails: [
+        "Implemented feature preparation and numerical evaluation pipelines in Python using NumPy.",
+        "Trained and compared Linear Regression and Multi-Layer Perceptron models on migration trajectory coordinates.",
+        "Generated geographical migration overlays using Cartopy to visually inspect spatial alignment.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "Multi-Layer Perceptron (MLP)",
+        "Linear Regression",
+        "NumPy",
+        "Matplotlib",
+        "Cartopy",
+      ],
+      resultsAndEvaluation: [
+        "Achieved 0.97% longitude prediction error and 0.36% latitude prediction error as reported in the publication.",
+        "Published at COACONS 2025.",
+      ],
+      myContribution:
+        "Data preprocessing, MLP and Linear Regression model implementation, geospatial Cartopy visualisation, and research paper preparation.",
+      challengesAndLearning:
+        "Working with geospatial coordinates across migratory corridors underscored the importance of proper feature scaling and domain-aware error evaluation.",
+    },
+  },
+  {
+    id: "handwritten-circuit-recognition",
+    number: "02",
+    title: "Handwritten Circuit Recognition and Hardware Validation",
+    shortTitle: "Handwritten Circuit Recognition & Validation",
+    period: "November 2024 – March 2025",
+    status: "Completed",
+    tier: "ai-research",
+    categoryLabel: "AI/ML | Computer Vision | Embedded Systems",
+    categories: ["AI / ML", "Embedded Systems"],
+    shortDescription:
+      "End-to-end computer vision and embedded validation pipeline that recognises hand-drawn electronic circuit diagrams, simulates them in LTSpice, and validates physical behaviour via Raspberry Pi GPIO.",
+    technologies: [
+      "Python",
+      "Machine Learning",
+      "Computer Vision",
+      "LTSpice",
+      "Raspberry Pi",
+      "GPIO",
+    ],
+    keyResults: [
+      "More than 91.6% component recognition accuracy",
+      "97.6% hardware validation agreement with simulation",
+    ],
+    diagramType: "handwritten-circuit",
+    caseStudy: {
+      overview:
+        "Developed a handwritten circuit recognition system that identifies electronic components from hand-drawn diagrams, converts them into digital circuit representations, simulates behaviour in LTSpice, and validates outputs on physical hardware via Raspberry Pi GPIO.",
+      problemStatement:
+        "Handwritten electronic circuit sketches are fast to draw during early design, but translating them manually into digital netlists for simulation and hardware verification is slow and error-prone.",
+      motivation:
+        "Bridging computer vision with physical electronics so a sketch on paper can be verified both in circuit simulation and on real hardware.",
+      proposedSolution:
+        "Combine image processing and machine-learning component classification with digital netlist reconstruction, LTSpice simulation, and Raspberry Pi GPIO hardware-level validation.",
+      technicalArchitecture: [
+        "1. Image Processing & Segmentation: Extracts strokes and candidate component regions from handwritten circuit images.",
+        "2. Component Recognition: Classifies electronic symbols using machine-learning and computer-vision models.",
+        "3. Digital Circuit Representation & LTSpice Simulation: Reconstructs circuit topology for LTSpice electrical simulation.",
+        "4. Hardware Validation: Drives and measures physical circuit responses via Raspberry Pi GPIO pins to compare against simulation.",
+      ],
+      implementationDetails: [
+        "Built Python computer-vision preprocessing and ML classification pipelines for handwritten circuit symbols.",
+        "Generated structured circuit representations evaluated in LTSpice.",
+        "Interfaced Raspberry Pi GPIO pins to test physical circuit responses and quantify agreement against LTSpice simulation results.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "Machine Learning",
+        "Computer Vision",
+        "LTSpice",
+        "Raspberry Pi",
+        "GPIO",
+      ],
+      resultsAndEvaluation: [
+        "Achieved more than 91.6% component recognition accuracy.",
+        "Demonstrated 97.6% agreement between simulated outputs and physical hardware validation.",
+      ],
+      myContribution:
+        "Developed the image-processing and ML recognition workflow, LTSpice simulation verification, and Raspberry Pi GPIO hardware validation tests.",
+      challengesAndLearning:
+        "Handling variations in hand-drawn stroke thickness and symbol orientation required robust preprocessing before classification and topology mapping.",
+    },
+  },
+  {
+    id: "esp32-gesture-automation",
+    number: "04",
+    title: "Gesture-Controlled Home Automation Using ESP32",
+    shortTitle: "ESP32 Gesture-Controlled Automation",
+    period: "Date to be confirmed",
+    status: "Completed",
+    tier: "embedded-cv",
+    categoryLabel: "Embedded Systems | IoT | Digital Electronics",
+    categories: ["Embedded Systems"],
+    shortDescription:
+      "Contactless embedded home automation prototype pairing an APDS-9960 optical gesture sensor over I²C with an ESP32 microcontroller to control connected appliances.",
+    technologies: ["ESP32", "Embedded C", "APDS-9960", "I²C", "Embedded Systems"],
+    keyResults: [
+      "Approximately 1.1-second end-to-end response latency",
+      "Approximately 85% gesture recognition accuracy",
+    ],
+    diagramType: "esp32-gesture",
+    caseStudy: {
+      overview:
+        "Developed a contactless embedded home automation prototype using the APDS-9960 gesture recognition sensor interfaced with an ESP32 microcontroller over I²C.",
+      problemStatement:
+        "Conventional home automation interfaces rely on physical switches or mobile applications, which can be inconvenient when hands are occupied or when quick contactless control is desired.",
+      motivation:
+        "Exploring low-latency optical gesture sensing and deterministic microcontroller control logic on resource-constrained embedded hardware.",
+      proposedSolution:
+        "Interface an APDS-9960 gesture sensor with an ESP32 via I²C, decode directional hand gestures in Embedded C, and map recognised gestures to appliance switching actions.",
+      technicalArchitecture: [
+        "1. Optical Sensing: APDS-9960 detects directional hand movement.",
+        "2. Bus Communication: Transmits sensor readings to ESP32 over I²C.",
+        "3. Embedded Control Logic: Interprets gesture states and triggers appliance control outputs.",
+      ],
+      implementationDetails: [
+        "Configured I²C communication between the APDS-9960 sensor and ESP32 in Embedded C.",
+        "Implemented gesture decoding and debounced state transitions to prevent accidental triggers.",
+        "Mapped distinct directional gestures to home appliance control actions.",
+      ],
+      technologiesUsed: ["ESP32", "Embedded C", "APDS-9960", "I²C", "Embedded Systems"],
+      resultsAndEvaluation: [
+        "Measured approximately 1.1-second response latency from gesture input to appliance actuation.",
+        "Observed approximately 85% gesture recognition accuracy during testing.",
+      ],
+      myContribution:
+        "Sensor interfacing over I²C, Embedded C firmware implementation, gesture-to-action mapping, and latency/accuracy testing.",
+      challengesAndLearning:
+        "Ambient lighting variations and hand distance affected optical sensor readings, reinforcing the need for threshold tuning and state debouncing in embedded firmware.",
+    },
+  },
+  {
+    id: "viola-jones-face-auth",
+    number: "05",
+    title: "Face Authentication and Intruder Detection Using Viola-Jones",
+    shortTitle: "Face Authentication & Intruder Detection",
+    period: "Date to be confirmed",
+    status: "Completed",
+    tier: "embedded-cv",
+    categoryLabel: "Computer Vision | Security | Image Processing",
+    categories: ["AI / ML"],
+    shortDescription:
+      "Classical computer-vision authentication and security workflow using Viola-Jones face detection with consecutive failure tracking and an automatic three-attempt intruder lockout.",
+    technologies: [
+      "Python",
+      "Viola-Jones",
+      "Computer Vision",
+      "Image Processing",
+      "Face Detection",
+    ],
+    keyResults: [
+      "Tested across 25 intruder images in ~3 seconds",
+      "Automatic lockout triggered after 3 consecutive failed attempts",
+    ],
+    diagramType: "viola-jones",
+    caseStudy: {
+      overview:
+        "Developed a face authentication and intruder detection workflow in Python using the Viola-Jones algorithm with consecutive failed-attempt tracking and automatic lockout.",
+      problemStatement:
+        "Basic access-control prototypes often verify identity without accounting for repeated unauthorized access attempts or automated intruder flagging.",
+      motivation:
+        "Implementing a fast, interpretable classical computer-vision detection pipeline paired with deterministic security state-machine logic.",
+      proposedSolution:
+        "Combine Viola-Jones Haar-cascade face detection and authentication checks with an attempt counter that enforces a lockout and flags an intruder after three consecutive unsuccessful attempts.",
+      technicalArchitecture: [
+        "1. Image Input & Face Detection: Locates facial regions using Viola-Jones cascade classifiers.",
+        "2. Authentication Check: Evaluates detected face input against enrolled reference data.",
+        "3. Attempt Counter & Security State: Grants access on valid match or increments failure counter, triggering a three-failure lockout and intruder alert.",
+      ],
+      implementationDetails: [
+        "Implemented Viola-Jones face detection and authentication flow in Python.",
+        "Built state tracking to count consecutive failed attempts and enforce a three-failure lockout.",
+        "Evaluated throughput and lockout behaviour using a test set of 25 intruder images.",
+      ],
+      technologiesUsed: [
+        "Python",
+        "Viola-Jones",
+        "Computer Vision",
+        "Image Processing",
+        "Face Detection",
+      ],
+      resultsAndEvaluation: [
+        "Processed the 25-image intruder test set in approximately 3 seconds.",
+        "Reliably triggered lockout behaviour after three unsuccessful authentication attempts.",
+      ],
+      myContribution:
+        "Implemented the Viola-Jones detection pipeline, authentication state logic, three-failure lockout mechanism, and test evaluation.",
+      challengesAndLearning:
+        "Demonstrated how classical Haar-cascade pipelines achieve rapid CPU execution while highlighting sensitivity to lighting and pose compared to deeper feature representations.",
+    },
+  },
+];
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    id: "pub-icetci-2026",
+    number: "01",
+    title:
+      "Implementation of Range-Doppler Frequency Spectrum Map in FPGA for FMCW Radar Applications",
+    conference: "ICETCI 2026",
+    year: "2026",
+    researchArea: "FPGA Acceleration | Digital Signal Processing | FMCW Radar",
+    abstract:
+      "Presents a hardware-accelerated Range-Doppler frequency spectrum mapping architecture for FMCW radar signal processing on a Xilinx ZCU104 FPGA. Compares a five-stage mono-channel sequential baseline against a PIPELINE- and DATAFLOW-optimised HLS/RTL architecture with 1D/2D FFT and CFAR target detection, achieving approximately 2× faster computation and over 90% resource efficiency.",
+    contribution:
+      "Designed and evaluated the sequential baseline and PIPELINE/DATAFLOW-optimised HLS architectures, integrated AXI-Stream and Verilog RTL interfaces in Vivado on ZCU104, and analysed latency and resource efficiency.",
+  },
+  {
+    id: "pub-coacons-2025",
+    number: "02",
+    title:
+      "AI-Driven Prediction of Bird Migration Paths Under the Influence of RF Exposure and Climate Change",
+    conference: "COACONS 2025",
+    year: "2025",
+    researchArea: "Applied Machine Learning | Environmental & RF Analysis | Geospatial Modeling",
+    abstract:
+      "Investigates geographical migration trajectories of barnacle geese in the context of climate change variables and RF exposure using Multi-Layer Perceptron (MLP) and Linear Regression models, achieving 0.97% longitude prediction error and 0.36% latitude prediction error with Cartopy spatial trajectory visualisations.",
+    contribution:
+      "Implemented the numerical preprocessing pipeline, trained and evaluated MLP and Linear Regression models, and produced geographical trajectory visualisations using Cartopy and Matplotlib.",
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: "Programming",
+    subtitle: "Core languages used across firmware, hardware description, and data pipelines",
+    skills: [
+      { name: "C" },
+      { name: "Python" },
+      { name: "Verilog" },
+      { name: "SQL", tag: "Basic" },
+    ],
+  },
+  {
+    title: "AI and Machine Learning",
+    subtitle: "Model development, computer vision, and multi-agent workflows",
+    skills: [
+      { name: "TensorFlow" },
+      { name: "NumPy" },
+      { name: "Pandas" },
+      { name: "Matplotlib" },
+      { name: "Natural Language Processing" },
+      { name: "Machine Learning" },
+      { name: "Computer Vision" },
+      { name: "Generative AI" },
+      { name: "RAG Concepts", tag: "Explored" },
+      { name: "Agentic AI Workflows", tag: "Active" },
+    ],
+  },
+  {
+    title: "Embedded Systems and Digital Design",
+    subtitle: "FPGA design, hardware synthesis, microcontrollers, and circuit simulation",
+    skills: [
+      { name: "FPGA" },
+      { name: "Xilinx Vivado" },
+      { name: "C for HLS" },
+      { name: "Verilog RTL" },
+      { name: "ESP32" },
+      { name: "APDS-9960" },
+      { name: "Raspberry Pi" },
+      { name: "I²C" },
+      { name: "Proteus" },
+      { name: "MATLAB" },
+    ],
+  },
+  {
+    title: "Data Engineering and Distributed Systems",
+    subtitle: "Event streaming, analytical storage, and reconciliation pipelines",
+    skills: [
+      { name: "Apache Kafka" },
+      { name: "Apache Avro" },
+      { name: "Apache Iceberg" },
+      { name: "Trino" },
+      { name: "Webhooks" },
+      { name: "REST APIs" },
+      { name: "Distributed Processing" },
+      { name: "Data Reconciliation" },
+      { name: "Event-Driven Architecture" },
+    ],
+  },
+  {
+    title: "Tools and Development Environment",
+    subtitle: "Daily operating environments, version control, and system validation",
+    skills: [
+      { name: "Linux", tag: "Currently Used" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "VS Code" },
+      { name: "Docker" },
+      { name: "System Testing", tag: "Currently Used" },
+      { name: "Debugging" },
+      { name: "Log Analysis", tag: "Currently Used" },
+      { name: "Automation", tag: "Currently Used" },
+    ],
+  },
+];
+
+export const LEADERSHIP_ROLES: LeadershipItem[] = [
+  {
+    title: "Dastaan — National-Level Multifest",
+    role: "Fest Chairperson",
+    organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
+    highlights: [
+      "Event leadership and cross-team coordination",
+      "End-to-end planning and operational execution",
+      "Sponsorship outreach and client engagement",
+      "Budget coordination and resource allocation",
+      "Stakeholder communication across student and institutional teams",
+    ],
+  },
+  {
+    title: "Aarohan — Annual School Science Fest",
+    role: "Overall Coordinator",
+    highlights: [
+      "Event management and scheduling",
+      "Student team leadership and task delegation",
+      "Inter-team coordination and live execution",
+    ],
+  },
+  {
+    title: "Prakalp — National Science Exhibition",
+    role: "Overall Coordinator",
+    highlights: [
+      "Exhibition planning and logistical coordination",
+      "On-ground event execution",
+      "Collaboration with participating teams and exhibitors",
+    ],
+  },
+];
+
+export const CURRENTLY_EXPLORING = [
+  "Generative AI and RAG architectures",
+  "Multi-agent systems",
+  "Distributed data processing",
+  "Financial technology systems",
+  "Linux-based automation and testing",
+  "Embedded systems and FPGA optimisation",
+];
+
+export const OPEN_ROLES = [
+  "AI/ML opportunities",
+  "Embedded Systems opportunities",
+  "Software Engineering roles",
+  "Data Engineering opportunities",
+  "System Testing and Automation roles",
+  "Research collaborations",
+];

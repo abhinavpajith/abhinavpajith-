@@ -5,15 +5,6 @@ import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
-const PROFILE_PHOTO_FILES = [
-  "abhinav-photo1.jpg",
-  "abhinav-photo1.png",
-  "abhinav-photo1.jpeg",
-  "abhinav-photo1.webp",
-];
-
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -28,13 +19,6 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [isVisible, setIsVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [photoIndex, setPhotoIndex] = useState(0);
-
-  const handlePhotoError = () => {
-    if (photoIndex < PROFILE_PHOTO_FILES.length - 1) {
-      setPhotoIndex((prev) => prev + 1);
-    }
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,16 +51,11 @@ export default function Navbar() {
       {/* Frosted Glassmorphism Bar */}
       <div className="bg-obsidian/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand Photo + Name */}
+          {/* Brand Identity */}
           <a href="#home" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-full overflow-hidden border border-sky-400/40 bg-navyCard group-hover:border-sky-400 transition-colors shrink-0">
-              <img
-                src={`${BASE_PATH}/images/${PROFILE_PHOTO_FILES[photoIndex]}`}
-                alt="Abhinav P Ajith"
-                onError={handlePhotoError}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <span className="inline-flex items-center justify-center px-2 py-1 rounded-lg bg-sky-500/10 border border-sky-400/30 font-mono text-xs font-bold text-sky-400 group-hover:border-sky-400/60 transition-colors">
+              APA
+            </span>
             <span className="font-semibold text-sm sm:text-base text-slate-100 tracking-tight">
               Abhinav P Ajith
             </span>
@@ -146,9 +125,7 @@ export default function Navbar() {
         {/* Mobile Frosted Dropdown Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
-            mobileMenuOpen
-              ? "max-h-96 opacity-100 border-t border-white/10"
-              : "max-h-0 opacity-0"
+            mobileMenuOpen ? "max-h-96 opacity-100 border-t border-white/10" : "max-h-0 opacity-0"
           }`}
         >
           <div className="px-4 pt-3 pb-5 space-y-2 bg-obsidian/90 backdrop-blur-xl">

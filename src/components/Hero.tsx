@@ -6,8 +6,15 @@ import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { HERO_DATA, PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
 
-// If your next.config uses basePath: "/abhinavpajith-", set this to "/abhinavpajith-"
+// Set to "/abhinavpajith-" if your next.config uses basePath for GitHub Pages
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+const PROFILE_PHOTO_FILES = [
+  "abhinav-photo1.jpg",
+  "abhinav-photo1.png",
+  "abhinav-photo1.jpeg",
+  "abhinav-photo1.webp",
+];
 
 const PANEL_NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -19,8 +26,14 @@ const PANEL_NAV_LINKS = [
 ];
 
 export default function Hero() {
-  const [avatarError, setAvatarError] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const [characterError, setCharacterError] = useState(false);
+
+  const handlePhotoError = () => {
+    if (photoIndex < PROFILE_PHOTO_FILES.length - 1) {
+      setPhotoIndex((prev) => prev + 1);
+    }
+  };
 
   return (
     <section
@@ -36,19 +49,13 @@ export default function Hero() {
           transition={{ duration: 0.4 }}
           className="relative z-30 flex items-center gap-3.5"
         >
-          <div className="h-11 w-11 rounded-full overflow-hidden border-2 border-siliconIvory/85 bg-carbonInk shadow-md flex items-center justify-center shrink-0">
-            {!avatarError ? (
-              <img
-                src={`${BASE_PATH}/images/abhinav-photo.jpg`}
-                alt="Abhinav P Ajith"
-                onError={() => setAvatarError(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <span className="font-mono text-xs font-bold text-siliconIvory">
-                APA
-              </span>
-            )}
+          <div className="h-11 w-11 rounded-full overflow-hidden border-2 border-siliconIvory/85 bg-carbonInk shadow-md shrink-0">
+            <img
+              src={`${BASE_PATH}/images/${PROFILE_PHOTO_FILES[photoIndex]}`}
+              alt="Abhinav P Ajith"
+              onError={handlePhotoError}
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-siliconIvory font-semibold tracking-tight text-base leading-tight">

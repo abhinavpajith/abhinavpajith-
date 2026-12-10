@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   html {
@@ -18,14 +20,27 @@
   }
 }
 
-/* Subtle architectural dot grid replacing dark circuit grid */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+/* Subtle dot grid replacing dark circuit background */
 .bg-circuit-grid {
   background-color: #ffffff !important;
   background-image: radial-gradient(#e4dfd9 1px, transparent 1px) !important;
   background-size: 24px 24px !important;
 }
 
-/* Site-Wide Color Unification for All Sections Below Hero */
+/* Uniform Electric Vermilion & White Theme for All Sections Below Hero */
 main > section:not(#home),
 footer {
   background-color: #ffffff !important;
@@ -36,7 +51,6 @@ main > section:not(#home):nth-of-type(even) {
   background-color: #f7f5f3 !important;
 }
 
-/* Convert remaining dark cards & surfaces to crisp white/alabaster cards */
 main > section:not(#home) [class*="bg-obsidian"],
 main > section:not(#home) [class*="bg-navy"],
 main > section:not(#home) [class*="bg-slate-9"],
@@ -46,8 +60,7 @@ main > section:not(#home) [class*="bg-white/5"] {
   box-shadow: 0 2px 14px rgba(18, 18, 18, 0.04) !important;
 }
 
-/* Convert dark-mode light text into high-contrast charcoal & jet ink */
-main > section:not(#home) [class*="text-white"]:not([class*="bg-sky"]):not([class*="bg-vermilion"]):not([class*="bg-ink"]),
+main > section:not(#home) [class*="text-white"]:not([class*="bg-sky"]):not([class*="bg-[#E84C22]"]):not([class*="bg-[#121212]"]),
 main > section:not(#home) [class*="text-slate-100"],
 main > section:not(#home) [class*="text-slate-200"],
 footer [class*="text-white"],
@@ -61,13 +74,11 @@ footer [class*="text-slate-400"] {
   color: #52525b !important;
 }
 
-/* Convert dark borders to clean warm hairline borders */
 main > section:not(#home) [class*="border-slate-"],
 footer [class*="border-slate-"] {
   border-color: #e5e0da !important;
 }
 
-/* Convert all sky/cyan/electric blue accents to Electric Vermilion (#E84C22) */
 main > section:not(#home) [class*="text-sky-"],
 main > section:not(#home) [class*="text-cyan-"],
 main > section:not(#home) [class*="text-electric"],

@@ -14,15 +14,16 @@ const config: Config = {
         display: ["Impact", "Trebuchet MS", "system-ui", "sans-serif"],
       },
       colors: {
-        // New Copper Trace & Silicon Ivory Hero Palette
-        pcbCopper: "#7183d6",
-        siliconIvory: "#FAF6F0",
-        carbonInk: "#181615",
-        oatmeal: "#EFE7DC",
-        scopeTeal: "#1E5B53",
-        mutedInk: "#5C554E",
+        // Hero Palette (Swap heroBg hex anytime to change the main backdrop color)
+        heroBg: "#114B46",         // Deep Signal Teal (replaces orange/saffron)
+        pcbCopper: "#114B46",      // Kept as alias so existing classes stay in sync
+        siliconIvory: "#FAF6F0",   // Right Panel & Giant 'ABHINAV' Text
+        carbonInk: "#181615",      // Dark Text & Primary Buttons
+        oatmeal: "#EFE7DC",        // Resume Card Background
+        scopeTeal: "#1E5B53",      // Accent Highlights
+        mutedInk: "#5C554E",       // Secondary Text
 
-        // Existing tokens kept so lower sections don't break during redesign
+        // Lower Sections Dark Theme Tokens
         obsidian: "#070B14",
         navySurface: "#0D1424",
         navyCard: "#121C30",

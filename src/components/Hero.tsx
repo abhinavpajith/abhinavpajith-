@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { HERO_DATA, PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
@@ -11,6 +17,10 @@ const PROFILE_PHOTO_PATHS = [
   "/images/abhinav-photo1.jpg",
   "/abhinavpajith-/images/abhinav-photo1.png",
   "/images/abhinav-photo1.png",
+  "/abhinavpajith-/images/abhinav-photo1.jpeg",
+  "/images/abhinav-photo1.jpeg",
+  "/abhinavpajith-/images/abhinav-photo1.webp",
+  "/images/abhinav-photo1.webp",
 ];
 
 const CHARACTER_PATHS = [
@@ -31,6 +41,37 @@ export default function Hero() {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [charFailed, setCharFailed] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+
+  // 3D Cursor Parallax & Tilt Motion Values
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 130, damping: 20, mass: 0.5 });
+  const smoothY = useSpring(mouseY, { stiffness: 130, damping: 20, mass: 0.5 });
+
+  // Foreground portrait moves & tilts toward cursor in 3D
+  const portraitX = useTransform(smoothX, [-0.5, 0.5], [-26, 26]);
+  const portraitY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
+  const portraitRotateY = useTransform(smoothX, [-0.5, 0.5], [-9, 9]);
+  const portraitRotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7]);
+
+  // Background 'ABHINAV' shifts subtly in opposite direction for 3D depth
+  const textX = useTransform(smoothX, [-0.5, 0.5], [12, -12]);
+  const textY = useTransform(smoothY, [-0.5, 0.5], [6, -6]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   const handlePhotoError = () => {
     if (photoIdx < PROFILE_PHOTO_PATHS.length - 1) {
@@ -49,6 +90,8 @@ export default function Hero() {
   return (
     <section
       id="home"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative min-h-screen lg:h-screen lg:max-h-screen w-full overflow-hidden bg-[#E84C22] p-3 sm:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5"
     >
       {/* LEFT / CENTER HERO STAGE */}
@@ -78,9 +121,12 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Center Backdrop Name ('ABHINAV') with Wider Letter Spacing */}
-        <div className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0">
-          <span className="hidden sm:block absolute -top-2 left-1 font-mono text-xs tracking-wider text-white/65">
+        {/* Center Backdrop Name ('ABHINAV') with Counter-Parallax */}
+        <motion.div
+          style={{ x: textX, y: textY }}
+          className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0"
+        >
+          <span className="hidden sm:block absolute -top-4 left-1 font-mono text-xs tracking-wider text-white/65">
             &lt;h1&gt;
           </span>
 
@@ -88,48 +134,60 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="font-black uppercase text-white tracking-[0.06em] leading-[0.85] text-center whitespace-nowrap"
+            className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(3.8rem, 11.8vw, 11.5rem)",
+              fontSize: "clamp(4.4rem, 13.8vw, 14rem)",
             }}
           >
             ABHINAV
           </motion.h1>
 
-          <span className="hidden sm:block absolute -bottom-3 right-2 font-mono text-xs tracking-wider text-white/65">
+          <span className="hidden sm:block absolute -bottom-5 right-2 font-mono text-xs tracking-wider text-white/65">
             &lt;/h1&gt;
           </span>
-        </div>
-
-        {/* Larger, Wider Foreground Illustrated Portrait */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="pointer-events-none absolute inset-x-0 -bottom-2 z-20 flex justify-center"
-        >
-          {!charFailed ? (
-            <img
-              src={CHARACTER_PATHS[charIdx]}
-              alt="Abhinav P Ajith Illustrated Portrait"
-              onError={handleCharError}
-              className="animate-hero-float h-[380px] sm:h-[490px] lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_38px_rgba(0,0,0,0.35)]"
-            />
-          ) : (
-            <div className="mb-28 w-[260px] sm:w-[320px] rounded-2xl bg-[#121212]/90 border border-white/25 p-5 text-center shadow-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-white/60 mb-1">
-                Portrait Asset Missing
-              </p>
-              <p className="text-xs text-white/90 leading-relaxed">
-                Upload your cutout to{" "}
-                <code className="text-white font-semibold">
-                  public/images/abhinav-character.png
-                </code>
-              </p>
-            </div>
-          )}
         </motion.div>
+
+        {/* 3D Cursor-Interactive Illustrated Portrait */}
+        <div
+          style={{ perspective: 1000 }}
+          className="pointer-events-none absolute inset-x-0 -bottom-3 z-20 flex justify-center"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            style={{
+              x: portraitX,
+              y: portraitY,
+              rotateX: portraitRotateX,
+              rotateY: portraitRotateY,
+              transformStyle: "preserve-3d",
+            }}
+            className="will-change-transform"
+          >
+            {!charFailed ? (
+              <img
+                src={CHARACTER_PATHS[charIdx]}
+                alt="Abhinav P Ajith Illustrated Portrait"
+                onError={handleCharError}
+                className="animate-hero-float h-[380px] sm:h-[490px] lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.38)]"
+              />
+            ) : (
+              <div className="mb-28 w-[260px] sm:w-[320px] rounded-2xl bg-[#121212]/90 border border-white/25 p-5 text-center shadow-2xl">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-white/60 mb-1">
+                  Portrait Asset Missing
+                </p>
+                <p className="text-xs text-white/90 leading-relaxed">
+                  Upload your cutout to{" "}
+                  <code className="text-white font-semibold">
+                    public/images/abhinav-character.png
+                  </code>
+                </p>
+              </div>
+            )}
+          </motion.div>
+        </div>
 
         {/* Bottom-Left Role Tag, CTAs & Credential Strip */}
         <motion.div
@@ -186,49 +244,75 @@ export default function Hero() {
         initial={{ opacity: 0, x: 18 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="relative z-30 w-full lg:w-[420px] xl:w-[455px] lg:h-full shrink-0 rounded-[24px] bg-white text-[#121212] p-5 sm:p-6 xl:p-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
+        className="relative z-30 w-full lg:w-[420px] xl:w-[455px] lg:h-full shrink-0 rounded-[24px] bg-white text-[#121212] p-5 sm:p-6 xl:p-7 flex flex-col justify-between shadow-2xl overflow-y-auto"
       >
-        {/* TOP GROUP: Nav + Intro + Symmetrical Domain Grid */}
-        <div className="space-y-3.5 xl:space-y-4">
-          <nav
-            aria-label="Primary"
-            className="flex items-center justify-between gap-2 text-xs font-medium border-b border-black/10 pb-3"
-          >
-            {PANEL_NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-[#121212]/80 hover:text-[#E84C22] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+        {/* 1. TOP NAV WITH IPHONE LIQUID GLASS HOVER PILL */}
+        <nav
+          aria-label="Primary"
+          onMouseLeave={() => setHoveredNav(null)}
+          className="relative flex items-center justify-between gap-1 text-xs font-medium border-b border-black/10 pb-3"
+        >
+          <AnimatePresence>
+            {PANEL_NAV_LINKS.map((link) => {
+              const isHovered = hoveredNav === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={() => setHoveredNav(link.href)}
+                  className={`relative z-10 px-2.5 py-1.5 rounded-full transition-colors duration-200 ${
+                    isHovered ? "text-[#E84C22] font-semibold" : "text-[#121212]/80"
+                  }`}
+                >
+                  {isHovered && (
+                    <motion.span
+                      layoutId="hero-liquid-glass"
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 430,
+                        damping: 30,
+                        mass: 0.7,
+                      }}
+                      className="absolute inset-0 -z-10 rounded-full bg-[#E84C22]/[0.12] backdrop-blur-md backdrop-saturate-150 border border-[#E84C22]/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),inset_0_-1px_2px_rgba(232,76,34,0.15),0_4px_14px_rgba(232,76,34,0.14)]"
+                    >
+                      <span className="pointer-events-none absolute inset-x-2 top-[1px] h-[1px] rounded-full bg-gradient-to-r from-transparent via-white/95 to-transparent" />
+                    </motion.span>
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
+          </AnimatePresence>
+        </nav>
 
-          <div className="space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E84C22]">
+        {/* 2. MIDDLE INTRO & DOMAIN PILLS */}
+        <div className="my-auto py-4 space-y-5">
+          <div className="space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E84C22]">
               {HERO_DATA.headline}
             </p>
 
-            <h2 className="text-xl sm:text-[22px] xl:text-[25px] font-bold tracking-tight leading-[1.18] text-[#121212]">
+            <h2 className="text-xl sm:text-[23px] xl:text-[26px] font-bold tracking-tight leading-[1.25] text-[#121212]">
               Hi, I&apos;m <span className="text-[#E84C22]">Abhinav</span>. I
               engineer{" "}
               <span className="text-[#E84C22]">intelligent systems</span>, AI
               agents &amp; FPGA-to-cloud solutions.
             </h2>
 
-            <p className="text-xs xl:text-[13px] leading-[1.5] text-[#52525B]">
+            <p className="text-xs xl:text-[13.5px] leading-[1.6] text-[#52525B]">
               {HERO_DATA.intro}
             </p>
           </div>
 
-          {/* Uniform 2-Column Domain Pills (Full Text, Zero Cutoff) */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5 pt-1">
             {HERO_DATA.focusAreas.map((area) => (
               <div
                 key={area.title}
                 title={area.detail}
-                className="rounded-xl bg-[#F7F5F3] border border-black/[0.06] px-3 py-2 text-[11px] font-medium text-[#121212] leading-snug flex items-center justify-center text-center"
+                className="rounded-xl bg-[#F7F5F3] border border-black/[0.06] px-3 py-2.5 text-[11px] font-medium text-[#121212] leading-snug flex items-center justify-center text-center"
               >
                 {area.title}
               </div>
@@ -236,8 +320,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* BOTTOM GROUP: Résumé Card */}
-        <div className="space-y-1.5 pt-4">
+        {/* 3. BOTTOM RÉSUMÉ CARD */}
+        <div className="space-y-2">
           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
             Résumé
           </span>
@@ -308,4 +392,4 @@ export default function Hero() {
       </motion.aside>
     </section>
   );
-}
+} 

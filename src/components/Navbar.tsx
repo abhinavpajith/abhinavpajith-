@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
@@ -27,6 +28,8 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [photoIdx, setPhotoIdx] = useState(0);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [activeHref, setActiveHref] = useState<string>("#about");
 
   const handlePhotoError = () => {
     if (photoIdx < PROFILE_PHOTO_PATHS.length - 1) {
@@ -47,6 +50,17 @@ export default function Navbar() {
         setIsVisible(shouldShow);
         if (!shouldShow) setMobileMenuOpen(false);
       }
+
+      // Highlight current section in view
+      const scrollMarker = window.scrollY + 180;
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const id = NAV_ITEMS[i].href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollMarker) {
+          setActiveHref(NAV_ITEMS[i].href);
+          break;
+        }
+      }
     };
 
     handleScroll();
@@ -64,6 +78,7 @@ export default function Navbar() {
     >
       <div className="bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-b border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          {/* Brand Photo + Name */}
           <a href="#home" className="flex items-center gap-2.5 group">
             <div className="h-8 w-8 rounded-full overflow-hidden border border-[#E84C22]/40 bg-[#F7F5F3] group-hover:border-[#E84C22] transition-colors shrink-0">
               <img
@@ -78,21 +93,54 @@ export default function Navbar() {
             </span>
           </a>
 
+          {/* Desktop Navigation with iPhone Liquid Glass Hover Pill */}
           <nav
             aria-label="Global Navigation"
-            className="hidden lg:flex items-center gap-6 text-xs font-medium text-[#52525B]"
+            onMouseLeave={() => setHoveredHref(null)}
+            className="hidden lg:flex items-center gap-1 text-xs font-medium"
           >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hover:text-[#E84C22] transition-colors py-1"
-              >
-                {item.label}
-              </a>
-            ))}
+            <AnimatePresence>
+              {NAV_ITEMS.map((item) => {
+                const isHovered = hoveredHref === item.href;
+                const isActive = activeHref === item.href;
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onMouseEnter={() => setHoveredHref(item.href)}
+                    className={`relative z-10 px-3.5 py-1.5 rounded-full transition-colors duration-200 ${
+                      isHovered || isActive
+                        ? "text-[#E84C22] font-semibold"
+                        : "text-[#52525B]"
+                    }`}
+                  >
+                    {isHovered && (
+                      <motion.span
+                        layoutId="navbar-liquid-glass"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 430,
+                          damping: 30,
+                          mass: 0.7,
+                        }}
+                        className="absolute inset-0 -z-10 rounded-full bg-[#E84C22]/[0.12] backdrop-blur-md backdrop-saturate-150 border border-[#E84C22]/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),inset_0_-1px_2px_rgba(232,76,34,0.15),0_4px_14px_rgba(232,76,34,0.14)]"
+                      >
+                        {/* iOS Curved Specular Top Highlight */}
+                        <span className="pointer-events-none absolute inset-x-2.5 top-[1px] h-[1px] rounded-full bg-gradient-to-r from-transparent via-white/95 to-transparent" />
+                      </motion.span>
+                    )}
+                    {item.label}
+                  </a>
+                );
+              })}
+            </AnimatePresence>
           </nav>
 
+          {/* Right Actions */}
           <div className="hidden md:flex items-center gap-3.5">
             <a
               href={PORTFOLIO_CONFIG.github}
@@ -122,6 +170,7 @@ export default function Navbar() {
             </button>
           </div>
 
+          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -136,6 +185,7 @@ export default function Navbar() {
           </button>
         </div>
 
+        {/* Mobile Frosted Dropdown Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
             mobileMenuOpen
@@ -149,7 +199,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-[#121212] hover:text-[#E84C22] hover:bg-[#F7F5F3] transition-colors"
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-[#121212] hover:text-[#E84C22] hover:bg-[#E84C22]/[0.08] transition-colors"
               >
                 {item.label}
               </a>

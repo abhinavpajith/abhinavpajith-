@@ -17,10 +17,6 @@ const PROFILE_PHOTO_PATHS = [
   "/images/abhinav-photo1.jpg",
   "/abhinavpajith-/images/abhinav-photo1.png",
   "/images/abhinav-photo1.png",
-  "/abhinavpajith-/images/abhinav-photo1.jpeg",
-  "/images/abhinav-photo1.jpeg",
-  "/abhinavpajith-/images/abhinav-photo1.webp",
-  "/images/abhinav-photo1.webp",
 ];
 
 const CHARACTER_PATHS = [
@@ -137,7 +133,7 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(4.4rem, 13.8vw, 14rem)",
+              fontSize: "clamp(5.5rem, 15.6vw, 18rem)",
             }}
           >
             ABHINAV
@@ -323,7 +319,7 @@ export default function Hero() {
         {/* 3. BOTTOM RÉSUMÉ CARD */}
         <div className="space-y-2">
           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
-            Résumé
+            Resume
           </span>
 
           <div className="rounded-2xl bg-[#F7F5F3] border border-black/[0.06] p-4 space-y-3">

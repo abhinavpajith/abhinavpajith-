@@ -123,7 +123,7 @@ export default function Hero() {
           className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0"
         >
           <span className="hidden sm:block absolute -top-4 left-1 font-mono text-xs tracking-wider text-white/65">
-            &lt;h1&gt;
+            &lt;--&gt;
           </span>
 
           <motion.h1
@@ -133,14 +133,14 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(7.5rem, 15.6vw, 10rem)",
+              fontSize: "clamp(7.5rem, 15.6vw, 12rem)",
             }}
           >
             ABHINAV
           </motion.h1>
 
           <span className="hidden sm:block absolute -bottom-5 right-2 font-mono text-xs tracking-wider text-white/65">
-            &lt;/h1&gt;
+            &lt;--&gt;
           </span>
         </motion.div>
 

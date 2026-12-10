@@ -5,13 +5,11 @@ import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
-const PROFILE_PHOTO_FILES = [
-  "abhinav-photo1.jpg",
-  "abhinav-photo1.png",
-  "abhinav-photo1.jpeg",
-  "abhinav-photo1.webp",
+const PROFILE_PHOTO_PATHS = [
+  "/abhinavpajith-/images/abhinav-photo1.jpg",
+  "/images/abhinav-photo1.jpg",
+  "/abhinavpajith-/images/abhinav-photo1.png",
+  "/images/abhinav-photo1.png",
 ];
 
 const NAV_ITEMS = [
@@ -28,11 +26,11 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [isVisible, setIsVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [photoIndex, setPhotoIndex] = useState(0);
+  const [photoIdx, setPhotoIdx] = useState(0);
 
   const handlePhotoError = () => {
-    if (photoIndex < PROFILE_PHOTO_FILES.length - 1) {
-      setPhotoIndex((prev) => prev + 1);
+    if (photoIdx < PROFILE_PHOTO_PATHS.length - 1) {
+      setPhotoIdx((prev) => prev + 1);
     }
   };
 
@@ -64,48 +62,44 @@ export default function Navbar() {
           : "opacity-0 -translate-y-full pointer-events-none"
       }`}
     >
-      {/* Frosted Pure White Glassmorphism Bar */}
       <div className="bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-b border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand Photo + Name */}
           <a href="#home" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-full overflow-hidden border border-vermilion/40 bg-surface group-hover:border-vermilion transition-colors shrink-0">
+            <div className="h-8 w-8 rounded-full overflow-hidden border border-[#E84C22]/40 bg-[#F7F5F3] group-hover:border-[#E84C22] transition-colors shrink-0">
               <img
-                src={`${BASE_PATH}/images/${PROFILE_PHOTO_FILES[photoIndex]}`}
+                src={PROFILE_PHOTO_PATHS[photoIdx]}
                 alt="Abhinav P Ajith"
                 onError={handlePhotoError}
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="font-semibold text-sm sm:text-base text-ink tracking-tight">
+            <span className="font-semibold text-sm sm:text-base text-[#121212] tracking-tight">
               Abhinav P Ajith
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav
             aria-label="Global Navigation"
-            className="hidden lg:flex items-center gap-6 text-xs font-medium text-muted"
+            className="hidden lg:flex items-center gap-6 text-xs font-medium text-[#52525B]"
           >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="hover:text-vermilion transition-colors py-1"
+                className="hover:text-[#E84C22] transition-colors py-1"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Actions */}
           <div className="hidden md:flex items-center gap-3.5">
             <a
               href={PORTFOLIO_CONFIG.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="text-muted hover:text-vermilion transition-colors"
+              className="text-[#52525B] hover:text-[#E84C22] transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -114,26 +108,25 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="text-muted hover:text-vermilion transition-colors"
+              className="text-[#52525B] hover:text-[#E84C22] transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </a>
             <button
               type="button"
               onClick={handleResumeDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-vermilion text-white hover:bg-vermilionDark transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#E84C22] text-white hover:bg-[#C93B15] transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Resume
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-lg text-ink hover:bg-surface transition-colors"
+            className="lg:hidden p-2 rounded-lg text-[#121212] hover:bg-[#F7F5F3] transition-colors"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" />
@@ -143,7 +136,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Frosted Dropdown Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
             mobileMenuOpen
@@ -157,19 +149,19 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:text-vermilion hover:bg-surface transition-colors"
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-[#121212] hover:text-[#E84C22] hover:bg-[#F7F5F3] transition-colors"
               >
                 {item.label}
               </a>
             ))}
             <div className="pt-3 mt-2 border-t border-black/10 flex items-center justify-between px-3">
-              <div className="flex items-center gap-4 text-muted">
+              <div className="flex items-center gap-4 text-[#52525B]">
                 <a
                   href={PORTFOLIO_CONFIG.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="hover:text-vermilion"
+                  className="hover:text-[#E84C22]"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -178,7 +170,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="hover:text-vermilion"
+                  className="hover:text-[#E84C22]"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -189,7 +181,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   handleResumeDownload();
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-vermilion text-white"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#E84C22] text-white"
               >
                 <Download className="w-3.5 h-3.5" />
                 Resume

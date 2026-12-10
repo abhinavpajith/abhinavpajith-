@@ -12,7 +12,7 @@ export async function handleResumeDownload() {
     if (response.ok) {
       const link = document.createElement("a");
       link.href = PORTFOLIO_CONFIG.resumePdfPath;
-      link.download = "Abhinav_P_Ajith_Resume.pdf";
+      link.download = "Abhinav_Master_CV_1.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

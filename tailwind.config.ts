@@ -14,21 +14,25 @@ const config: Config = {
         display: ["Impact", "Trebuchet MS", "system-ui", "sans-serif"],
       },
       colors: {
-        // Site-Wide Palette: Electric Vermilion & Pure White
-        heroBg: "#E84C22",         // Vibrant Vermilion Orange
-        pcbCopper: "#E84C22",      // Alias for compatibility
-        siliconIvory: "#FFFFFF",   // Pure Crisp White
-        carbonInk: "#121212",      // Deep Jet Ink
-        oatmeal: "#F5F3F0",        // Soft Alabaster Card/Pill Surface
-        scopeTeal: "#0F766E",      // Deep Teal Secondary Accent
-        mutedInk: "#52525B",       // Clean Neutral Gray Body Text
+        // Primary Site-Wide Palette: Electric Vermilion & Pure White
+        vermilion: "#E84C22",
+        vermilionDark: "#C93B15",
+        heroBg: "#E84C22",
+        pcbCopper: "#E84C22",
+        siliconIvory: "#FFFFFF",
+        surface: "#F7F5F3",
+        oatmeal: "#F7F5F3",
+        ink: "#121212",
+        carbonInk: "#121212",
+        muted: "#52525B",
+        mutedInk: "#52525B",
 
-        // Existing Dark Tokens (kept until lower sections are restyled)
-        obsidian: "#070B14",
-        navySurface: "#0D1424",
-        navyCard: "#121C30",
-        electric: "#38BDF8",
-        cyanAccent: "#0EA5E9",
+        // Remapped Legacy Tokens so all lower sections match automatically
+        obsidian: "#FFFFFF",
+        navySurface: "#F7F5F3",
+        navyCard: "#FFFFFF",
+        electric: "#E84C22",
+        cyanAccent: "#C93B15",
       },
       keyframes: {
         float: {

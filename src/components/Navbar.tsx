@@ -5,6 +5,15 @@ import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioData";
 import { handleResumeDownload } from "@/utils/downloadResume";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+const PROFILE_PHOTO_FILES = [
+  "abhinav-photo1.jpg",
+  "abhinav-photo1.png",
+  "abhinav-photo1.jpeg",
+  "abhinav-photo1.webp",
+];
+
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -19,6 +28,13 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [isVisible, setIsVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const handlePhotoError = () => {
+    if (photoIndex < PROFILE_PHOTO_FILES.length - 1) {
+      setPhotoIndex((prev) => prev + 1);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,15 +64,20 @@ export default function Navbar() {
           : "opacity-0 -translate-y-full pointer-events-none"
       }`}
     >
-      {/* Frosted Glassmorphism Bar */}
-      <div className="bg-obsidian/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+      {/* Frosted Pure White Glassmorphism Bar */}
+      <div className="bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-b border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand Identity */}
+          {/* Brand Photo + Name */}
           <a href="#home" className="flex items-center gap-2.5 group">
-            <span className="inline-flex items-center justify-center px-2 py-1 rounded-lg bg-sky-500/10 border border-sky-400/30 font-mono text-xs font-bold text-sky-400 group-hover:border-sky-400/60 transition-colors">
-              APA
-            </span>
-            <span className="font-semibold text-sm sm:text-base text-slate-100 tracking-tight">
+            <div className="h-8 w-8 rounded-full overflow-hidden border border-vermilion/40 bg-surface group-hover:border-vermilion transition-colors shrink-0">
+              <img
+                src={`${BASE_PATH}/images/${PROFILE_PHOTO_FILES[photoIndex]}`}
+                alt="Abhinav P Ajith"
+                onError={handlePhotoError}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <span className="font-semibold text-sm sm:text-base text-ink tracking-tight">
               Abhinav P Ajith
             </span>
           </a>
@@ -64,13 +85,13 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Global Navigation"
-            className="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-300"
+            className="hidden lg:flex items-center gap-6 text-xs font-medium text-muted"
           >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="hover:text-sky-400 transition-colors py-1"
+                className="hover:text-vermilion transition-colors py-1"
               >
                 {item.label}
               </a>
@@ -84,7 +105,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="text-slate-400 hover:text-sky-400 transition-colors"
+              className="text-muted hover:text-vermilion transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -93,14 +114,14 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="text-slate-400 hover:text-sky-400 transition-colors"
+              className="text-muted hover:text-vermilion transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </a>
             <button
               type="button"
               onClick={handleResumeDownload}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 hover:border-sky-400/60 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-vermilion text-white hover:bg-vermilionDark transition-colors shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Resume
@@ -112,7 +133,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="lg:hidden p-2 rounded-lg text-ink hover:bg-surface transition-colors"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" />
@@ -125,28 +146,30 @@ export default function Navbar() {
         {/* Mobile Frosted Dropdown Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
-            mobileMenuOpen ? "max-h-96 opacity-100 border-t border-white/10" : "max-h-0 opacity-0"
+            mobileMenuOpen
+              ? "max-h-96 opacity-100 border-t border-black/10"
+              : "max-h-0 opacity-0"
           }`}
         >
-          <div className="px-4 pt-3 pb-5 space-y-2 bg-obsidian/90 backdrop-blur-xl">
+          <div className="px-4 pt-3 pb-5 space-y-1.5 bg-white/95 backdrop-blur-xl">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-sky-400 hover:bg-white/5 transition-colors"
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:text-vermilion hover:bg-surface transition-colors"
               >
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-white/10 flex items-center justify-between px-3">
-              <div className="flex items-center gap-4 text-slate-400">
+            <div className="pt-3 mt-2 border-t border-black/10 flex items-center justify-between px-3">
+              <div className="flex items-center gap-4 text-muted">
                 <a
                   href={PORTFOLIO_CONFIG.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="hover:text-sky-400"
+                  className="hover:text-vermilion"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -155,7 +178,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="hover:text-sky-400"
+                  className="hover:text-vermilion"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -166,7 +189,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   handleResumeDownload();
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-vermilion text-white"
               >
                 <Download className="w-3.5 h-3.5" />
                 Resume

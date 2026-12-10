@@ -1,38 +1,101 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #121212;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #121212 !important;
+  }
+
+  ::selection {
+    background-color: #e84c22;
+    color: #ffffff;
+  }
 }
 
-body {
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-
-/* Subtle engineering grid pattern for dark sections */
+/* Subtle architectural dot grid replacing dark circuit grid */
 .bg-circuit-grid {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-color: #ffffff !important;
+  background-image: radial-gradient(#e4dfd9 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
 }
 
-/* Subtle light engineering dot pattern */
-.bg-dot-matrix {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Site-Wide Color Unification for All Sections Below Hero */
+main > section:not(#home),
+footer {
+  background-color: #ffffff !important;
+  color: #121212 !important;
 }
 
-@keyframes pulseSlow {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.95;
-  }
+main > section:not(#home):nth-of-type(even) {
+  background-color: #f7f5f3 !important;
 }
 
-.animate-pulse-slow {
-  animation: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Convert remaining dark cards & surfaces to crisp white/alabaster cards */
+main > section:not(#home) [class*="bg-obsidian"],
+main > section:not(#home) [class*="bg-navy"],
+main > section:not(#home) [class*="bg-slate-9"],
+main > section:not(#home) [class*="bg-white/5"] {
+  background-color: #ffffff !important;
+  border-color: #e5e0da !important;
+  box-shadow: 0 2px 14px rgba(18, 18, 18, 0.04) !important;
+}
+
+/* Convert dark-mode light text into high-contrast charcoal & jet ink */
+main > section:not(#home) [class*="text-white"]:not([class*="bg-sky"]):not([class*="bg-vermilion"]):not([class*="bg-ink"]),
+main > section:not(#home) [class*="text-slate-100"],
+main > section:not(#home) [class*="text-slate-200"],
+footer [class*="text-white"],
+footer [class*="text-slate-200"] {
+  color: #121212 !important;
+}
+
+main > section:not(#home) [class*="text-slate-300"],
+main > section:not(#home) [class*="text-slate-400"],
+footer [class*="text-slate-400"] {
+  color: #52525b !important;
+}
+
+/* Convert dark borders to clean warm hairline borders */
+main > section:not(#home) [class*="border-slate-"],
+footer [class*="border-slate-"] {
+  border-color: #e5e0da !important;
+}
+
+/* Convert all sky/cyan/electric blue accents to Electric Vermilion (#E84C22) */
+main > section:not(#home) [class*="text-sky-"],
+main > section:not(#home) [class*="text-cyan-"],
+main > section:not(#home) [class*="text-electric"],
+footer [class*="text-sky-"] {
+  color: #e84c22 !important;
+}
+
+main > section:not(#home) [class*="bg-sky-500/"],
+main > section:not(#home) [class*="bg-cyan-500/"] {
+  background-color: rgba(232, 76, 34, 0.09) !important;
+}
+
+main > section:not(#home) [class*="border-sky-"],
+main > section:not(#home) [class*="border-cyan-"] {
+  border-color: rgba(232, 76, 34, 0.28) !important;
+}
+
+main > section:not(#home) .bg-sky-500,
+main > section:not(#home) .bg-cyan-500 {
+  background-color: #e84c22 !important;
+  color: #ffffff !important;
+}
+
+main > section:not(#home) [class*="hover:text-sky-"]:hover,
+footer [class*="hover:text-sky-"]:hover {
+  color: #e84c22 !important;
+}
+
+main > section:not(#home) [class*="hover:border-sky-"]:hover {
+  border-color: #e84c22 !important;
 }

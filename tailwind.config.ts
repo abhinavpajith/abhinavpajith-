@@ -15,7 +15,7 @@ const config: Config = {
       },
       colors: {
         // New Copper Trace & Silicon Ivory Hero Palette
-        pcbCopper: "#B84A27",
+        pcbCopper: "#7183d6",
         siliconIvory: "#FAF6F0",
         carbonInk: "#181615",
         oatmeal: "#EFE7DC",

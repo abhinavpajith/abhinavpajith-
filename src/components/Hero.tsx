@@ -10,10 +10,10 @@ import { handleResumeDownload } from "@/utils/downloadResume";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const PROFILE_PHOTO_FILES = [
-  "abhinav-photo1.jpg",
-  "abhinav-photo1.png",
-  "abhinav-photo1.jpeg",
-  "abhinav-photo1.webp",
+  "abhinav-photo.jpg",
+  "abhinav-photo.png",
+  "abhinav-photo.jpeg",
+  "abhinav-photo.webp",
 ];
 
 const PANEL_NAV_LINKS = [

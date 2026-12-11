@@ -212,7 +212,7 @@ export default function Hero() {
               href="#contact"
               className="inline-flex items-center py-1.5 text-xs sm:text-sm font-medium text-white underline decoration-white/75 underline-offset-4 hover:decoration-white"
             >
-              Wanna get in touch?
+              Drop me a Line!
             </a>
           </div>
 

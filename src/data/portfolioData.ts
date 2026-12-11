@@ -127,9 +127,8 @@ export const HERO_DATA = {
   roleTag: "HARDWARE, SOFTWARE & EVERYTHING IN BETWEEN",
   headline: "I ask 'why?' a lot. 'What if?' even more",
   intro:
-    "I'm the kind of person who can turn a random question into an entire engineering project. It started with wondering how birds navigate across continents and somehow led me into machine learning! Since then, I've jumped between FPGA-based radar processing, embedded systems, computer vision, software automation and data engineering. I enjoy figuring out how things work, experimenting with ideas and occasionally wondering why they stopped working.",
-    "Curious by nature, an engineer by choice, and always up for a new rabbit hole.",
-    
+    "I'm the kind of person who can turn a random question into an entire engineering project. It started with wondering how birds navigate across continents and somehow led me into machine learning! Since then, I've jumped between FPGA-based radar processing, embedded systems, computer vision, software automation and data engineering. I enjoy figuring out how things work, experimenting with ideas and occasionally wondering why they stopped working. Curious by nature, an engineer by choice, and always up for a new rabbit hole.",
+
   focusAreas: [
     {
       title: "Applied AI & Machine Learning",

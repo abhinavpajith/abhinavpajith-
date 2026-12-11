@@ -150,13 +150,13 @@ export const HERO_DATA = {
 };
 
 export const ABOUT_DATA = {
-  title: "Curiosity has always been my starting point.",
+  title: "It usually starts with a ::Wait::, but ::why?::",
   paragraphs: [
-    "I have had the tendency to ask questions that could be left unanswered. The kind that go, 'But why?' followed by, 'Well, what if...' and before you know it, three hours have already passed.",
-    "Curiosity can arise out of the blue from an observation, from a discussion, or from nothing at all. For me, there isn't much of an on/off switch in my brain.",
-    "Curiosity about how everything works, and the unexpected connections that lie beneath everything else, are traits which intrigue me very much. I like to venture into unknown territory, to try new things, even make mistakes while learning from my experiences. (Trial and error deserves some credit too..)",
-    "But then, life is not only about wires and displays. I am a football fan, an adventure lover, and a person who likes mountain views – preferably, without getting out of bed at ungodly hours to get them.",
-    "I suppose that's just what I am — a person who cannot ignore a question once it fascinates me.",
+    "I've always been the person who doesn't quite stop at the first answer. A random observation, an interesting conversation, or even the smallest everyday occurrence can leave me with a dozen questions.",
+    "One question leads to another, and before I realise it, I'm researching something I knew absolutely nothing about a few hours ago. Sometimes it leads to an idea, sometimes an experiment, and occasionally, a completely unexpected rabbit hole.",
+    "That's also how I approach the things I work on understanding what's happening beneath the surface, exploring different possibilities, and figuring out how to make something work. I enjoy connecting seemingly unrelated ideas and seeing where a little curiosity can take me.",
+    "Outside all that, I'm a football enthusiast, an adventure lover, and someone who enjoys mountain views (preferably without the painfully early morning trek).",
+    "I suppose that's just what I am a person who cannot ignore a question once it fascinates me.",
   ],
   approachSteps: [
     { step: "01", label: "Understand the problem" },

@@ -127,23 +127,25 @@ export const HERO_DATA = {
   roleTag: "HARDWARE, SOFTWARE & EVERYTHING IN BETWEEN",
   headline: "I ask 'why?' a lot. 'What if?' even more",
   intro:
-    "I'm the kind of person who can turn a random question into an entire engineering project. It started with wondering how birds navigate across continents and somehow led me into machine learning! Since then, I've jumped between FPGA-based radar processing, embedded systems, computer vision, software automation and data engineering. I enjoy figuring out how things work, experimenting with ideas and occasionally wondering why they stopped working. Curious by nature, an engineer by choice, and always up for a new rabbit hole.",
+    "I'm the kind of person who can turn a random question into an entire engineering project. It started with wondering how birds navigate across continents and somehow led me into machine learning! Since then, I've jumped between FPGA-based radar processing, embedded systems, computer vision, software automation and data engineering. I enjoy figuring out how things work, experimenting with ideas and occasionally wondering why they stopped working.",
+    "Curious by nature, an engineer by choice, and always up for a new rabbit hole.",
+    
   focusAreas: [
     {
-      title: "AI & Machine Learning",
-      detail: "Computer vision, predictive modeling, and multi-agent LLM orchestration.",
+      title: "Applied AI & Machine Learning",
+      detail: "ML ·NLP ·Computer vision ·Predictive modeling ·Multi-agent LLM orchestration.",
     },
     {
-      title: "Embedded Systems & Digital Design",
-      detail: "FPGA HLS/RTL pipelines, microcontrollers, and hardware-software validation.",
+      title: "Digital Design & Embedded Systems",
+      detail: "FPGA ·HLS/RTL pipeline ·Microcontrollers ·Hardware-software validation ·HLS ·ESP32.",
     },
     {
-      title: "Software Engineering & Automation",
-      detail: "Linux system testing, workflow automation, and structured backend services.",
+      title: "Programming, Testing & Automation",
+      detail: "Linux ·Architecture Testing ·Validation ·C ·Python ·Workflow automation.",
     },
     {
-      title: "Data & Distributed Systems",
-      detail: "Event-driven streaming, analytical lakehouses, and entity resolution.",
+      title: "Data Engineering & Analytics",
+      detail: "SQL ·Data Processing ·Entity Resolution ·Distributed Systems.",
     },
   ],
 };

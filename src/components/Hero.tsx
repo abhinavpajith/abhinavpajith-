@@ -112,7 +112,7 @@ export default function Hero() {
               Abhinav P Ajith
             </span>
             <span className="text-white/85 text-[11px] sm:text-xs font-mono mt-0.5">
-              B.Tech ECE • CGPA {PORTFOLIO_CONFIG.education.cgpa}
+              Driven by curiosity. Sometimes by coffee.
             </span>
           </div>
         </motion.div>
@@ -123,7 +123,7 @@ export default function Hero() {
           className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0"
         >
           <span className="hidden sm:block absolute -top-4 left-1 font-mono text-xs tracking-wider text-white/65">
-            &lt;h1&gt;
+            &lt;--&gt;
           </span>
 
           <motion.h1
@@ -140,7 +140,7 @@ export default function Hero() {
           </motion.h1>
 
           <span className="hidden sm:block absolute -bottom-5 right-2 font-mono text-xs tracking-wider text-white/65">
-            &lt;/h1&gt;
+            &lt;--&gt;
           </span>
         </motion.div>
 
@@ -212,7 +212,7 @@ export default function Hero() {
               href="#contact"
               className="inline-flex items-center py-1.5 text-xs sm:text-sm font-medium text-white underline decoration-white/75 underline-offset-4 hover:decoration-white"
             >
-              Get in touch
+              Wanna get in touch?
             </a>
           </div>
 
@@ -318,7 +318,7 @@ export default function Hero() {
         {/* 3. BOTTOM RÉSUMÉ CARD */}
         <div className="space-y-1.5">
           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
-            Résumé
+            Resume
           </span>
 
           <div className="rounded-2xl bg-[#F7F5F3] border border-black/[0.06] p-3.5 xl:p-4 space-y-2.5">
@@ -327,7 +327,7 @@ export default function Hero() {
                 Abhinav P Ajith
               </h3>
               <p className="text-[11px] xl:text-xs text-[#52525B] mt-0.5 leading-snug">
-                •{" "} Engineering •{" "} Data Analytics •{" "} Product &amp; & Business Analysis 
+                •{" "} Engineering •{" "} Data Analytics •{" "} Product &amp; Business Analysis 
               </p>
             </div>
 
@@ -337,7 +337,7 @@ export default function Hero() {
               className="group flex w-full items-center justify-between rounded-full bg-[#121212] pl-5 pr-1.5 py-2 text-xs xl:text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               <span className="inline-flex items-center gap-2">
-                Download CV
+                Download Resume
                 <ArrowRight className="h-3.5 w-3.5 opacity-80" />
               </span>
               <span className="flex h-7 w-7 xl:h-8 xl:w-8 items-center justify-center rounded-full bg-[#E84C22] text-white transition-transform group-hover:translate-x-0.5">

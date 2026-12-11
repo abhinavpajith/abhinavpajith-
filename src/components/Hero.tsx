@@ -123,7 +123,7 @@ export default function Hero() {
           className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0"
         >
           <span className="hidden sm:block absolute -top-4 left-1 font-mono text-xs tracking-wider text-white/65">
-            &lt;--&gt;
+            &lt;h1&gt;
           </span>
 
           <motion.h1
@@ -133,14 +133,14 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(7.5rem, 15.6vw, 18rem)",
+              fontSize: "clamp(4.4rem, 13.8vw, 14rem)",
             }}
           >
             ABHINAV
           </motion.h1>
 
           <span className="hidden sm:block absolute -bottom-5 right-2 font-mono text-xs tracking-wider text-white/65">
-            &lt;--&gt;
+            &lt;/h1&gt;
           </span>
         </motion.div>
 
@@ -235,18 +235,18 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* RIGHT INSET PURE WHITE PANEL */}
+      {/* RIGHT INSET PURE WHITE PANEL (No scrollbars, tightened top nav spacing) */}
       <motion.aside
         initial={{ opacity: 0, x: 18 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="relative z-30 w-full lg:w-[420px] xl:w-[455px] lg:h-full shrink-0 rounded-[24px] bg-white text-[#121212] p-5 sm:p-6 xl:p-7 flex flex-col justify-between shadow-2xl overflow-y-auto"
+        className="relative z-30 w-full lg:w-[420px] xl:w-[455px] lg:h-full shrink-0 rounded-[24px] bg-white text-[#121212] px-5 pt-3.5 pb-4 sm:px-6 sm:pt-4 sm:pb-5 xl:px-6 xl:pt-4 xl:pb-5 flex flex-col justify-between shadow-2xl overflow-hidden"
       >
         {/* 1. TOP NAV WITH IPHONE LIQUID GLASS HOVER PILL */}
         <nav
           aria-label="Primary"
           onMouseLeave={() => setHoveredNav(null)}
-          className="relative flex items-center justify-between gap-1 text-xs font-medium border-b border-black/10 pb-3"
+          className="relative flex items-center justify-between gap-0.5 text-xs font-medium border-b border-black/10 pb-2.5"
         >
           <AnimatePresence>
             {PANEL_NAV_LINKS.map((link) => {
@@ -256,7 +256,7 @@ export default function Hero() {
                   key={link.href}
                   href={link.href}
                   onMouseEnter={() => setHoveredNav(link.href)}
-                  className={`relative z-10 px-2.5 py-1.5 rounded-full transition-colors duration-200 ${
+                  className={`relative z-10 px-2 py-1 rounded-full transition-colors duration-200 ${
                     isHovered ? "text-[#E84C22] font-semibold" : "text-[#121212]/80"
                   }`}
                 >
@@ -285,30 +285,30 @@ export default function Hero() {
         </nav>
 
         {/* 2. MIDDLE INTRO & DOMAIN PILLS */}
-        <div className="my-auto py-4 space-y-5">
-          <div className="space-y-4">
+        <div className="my-auto py-2 space-y-3.5">
+          <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E84C22]">
               {HERO_DATA.headline}
             </p>
 
-            <h2 className="text-xl sm:text-[23px] xl:text-[26px] font-bold tracking-tight leading-[1.25] text-[#121212]">
+            <h2 className="text-xl sm:text-[23px] xl:text-[25px] font-bold tracking-tight leading-[1.22] text-[#121212]">
               Hi, I&apos;m <span className="text-[#E84C22]">Abhinav</span>. I
               engineer{" "}
               <span className="text-[#E84C22]">intelligent systems</span>, AI
               agents &amp; FPGA-to-cloud solutions.
             </h2>
 
-            <p className="text-xs xl:text-[13.5px] leading-[1.6] text-[#52525B]">
+            <p className="text-xs xl:text-[13px] leading-[1.55] text-[#52525B]">
               {HERO_DATA.intro}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 pt-1">
+          <div className="grid grid-cols-2 gap-2">
             {HERO_DATA.focusAreas.map((area) => (
               <div
                 key={area.title}
                 title={area.detail}
-                className="rounded-xl bg-[#F7F5F3] border border-black/[0.06] px-3 py-2.5 text-[11px] font-medium text-[#121212] leading-snug flex items-center justify-center text-center"
+                className="rounded-xl bg-[#F7F5F3] border border-black/[0.06] px-3 py-2 text-[11px] font-medium text-[#121212] leading-snug flex items-center justify-center text-center"
               >
                 {area.title}
               </div>
@@ -317,12 +317,12 @@ export default function Hero() {
         </div>
 
         {/* 3. BOTTOM RÉSUMÉ CARD */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
-            Resume
+            Résumé
           </span>
 
-          <div className="rounded-2xl bg-[#F7F5F3] border border-black/[0.06] p-4 space-y-3">
+          <div className="rounded-2xl bg-[#F7F5F3] border border-black/[0.06] p-3.5 xl:p-4 space-y-2.5">
             <div>
               <h3 className="font-bold text-sm xl:text-base text-[#121212]">
                 Abhinav P Ajith
@@ -388,4 +388,4 @@ export default function Hero() {
       </motion.aside>
     </section>
   );
-} 
+}

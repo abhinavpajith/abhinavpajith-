@@ -139,7 +139,7 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(3.75rem, 13.8vw, 15rem)",
+              fontSize: "clamp(6.5rem, 15.2vw, 18rem)",
             }}
           >
             ABHINAV

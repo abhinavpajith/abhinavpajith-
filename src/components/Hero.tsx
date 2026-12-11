@@ -133,7 +133,7 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(4.4rem, 13.8vw, 14rem)",
+              fontSize: "clamp(6.5rem, 14.8vw, 18rem)",
             }}
           >
             ABHINAV
@@ -228,7 +228,7 @@ export default function Hero() {
               ))}
             </div>
             <p className="text-xs text-white">
-              Published at <strong>ICETCI &apos;26</strong> • Ex-Automation
+              Engineering Intern <strong>NUVIA</strong> • Ex-Automation
               Intern at <strong>Medha Servo Drives</strong>
             </p>
           </div>
@@ -282,7 +282,7 @@ export default function Hero() {
               );
             })}
           </AnimatePresence>
-        </nav>
+        </nav> 
 
         {/* 2. MIDDLE INTRO & DOMAIN PILLS */}
         <div className="my-auto py-2 space-y-3.5">
@@ -293,9 +293,8 @@ export default function Hero() {
 
             <h2 className="text-xl sm:text-[23px] xl:text-[25px] font-bold tracking-tight leading-[1.22] text-[#121212]">
               Hi, I&apos;m <span className="text-[#E84C22]">Abhinav</span>. I
-              engineer{" "}
-              <span className="text-[#E84C22]">intelligent systems</span>, AI
-              agents &amp; FPGA-to-cloud solutions.
+              like making machines think,{" "}
+              <span className="text-[#E84C22]">hardware talk</span>, &amp; software behave.
             </h2>
 
             <p className="text-xs xl:text-[13px] leading-[1.55] text-[#52525B]">
@@ -328,8 +327,7 @@ export default function Hero() {
                 Abhinav P Ajith
               </h3>
               <p className="text-[11px] xl:text-xs text-[#52525B] mt-0.5 leading-snug">
-                SDE, AI &amp; Data Systems •{" "}
-                {PORTFOLIO_CONFIG.education.institution}
+                •{" "} Engineering •{" "} Data Analytics •{" "} Product &amp; & Business Analysis 
               </p>
             </div>
 

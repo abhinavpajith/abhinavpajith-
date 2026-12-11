@@ -105,30 +105,31 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const PORTFOLIO_CONFIG = {
   name: "Abhinav P Ajith",
-  shortMonogram: "APA",
+  shortMonogram: "",
   headlineRole:
     "Electronics & Communication Engineer | AI/ML | Embedded Systems | Software & Automation | Data Systems",
   education: {
     degree: "Bachelor of Technology in Electronics and Communication Engineering",
     institution: "Amrita Vishwa Vidyapeetham, Bengaluru",
     cgpa: "8.06 / 10",
-    standing: "Final-year undergraduate student",
+    standing: "B.Tech ECE Graduate",
   },
   location: "India",
   availability:
-    "Open to opportunities in Bengaluru and Hyderabad, including suitable internships, graduate roles and entry-level engineering positions.",
+    "Open to opportunities in Bengaluru, Hyderabad, and PAN-India, including graduate roles and entry-level engineering positions.",
   email: "abhinavachus@gmail.com",
   github: "https://github.com/abhinavpajith",
   linkedin: "https://www.linkedin.com/in/abhinav-p-ajith-945042289",
-  resumePdfPath: `${basePath}/resume.pdf`,
+  resumePdfPath: `${basePath}/Abhinav_Master_CV1.pdf`,
 };
 
 export const HERO_DATA = {
-  eyebrow: "HELLO, WORLD! I'M AN ENGINEER.",
-  headline: "Curiosity in. Engineering out.",
-  subheadline: "Exploring systems. Connecting ideas. Building solutions.",
+  roleTag: "HARDWARE, SOFTWARE & EVERYTHING IN BETWEEN",
+  headline: "I ask 'why?' a lot. 'What if?' even more",
   intro:
-    "I'm an Electronics and Communication Engineering student exploring the intersection of electronics, artificial intelligence and software systems. From FPGA-based signal processing to distributed data pipelines, I enjoy understanding how things work and turning technical ideas into practical engineering solutions.",
+    "I'm the kind of person who can turn a random question into an entire engineering project. It started with wondering how birds navigate across continents and somehow led me into machine learning!",
+    "Since then, I've jumped between FPGA-based radar processing, embedded systems, computer vision, software automation and data engineering. I enjoy figuring out how things work, experimenting with ideas and occasionally wondering why they stopped working.",
+    "Curious by nature, an engineer by choice, and always up for a new rabbit hole.",
   focusAreas: [
     {
       title: "AI & Machine Learning",
@@ -152,10 +153,11 @@ export const HERO_DATA = {
 export const ABOUT_DATA = {
   title: "Curiosity has always been my starting point.",
   paragraphs: [
-    "My engineering journey is driven by curiosity. An ordinary observation can turn into a technical question. That question can lead to research, experimentation and eventually a project.",
-    "I enjoy exploring how different systems work, understanding the relationship between hardware and software and discovering how individual components combine to create something meaningful.",
-    "My projects have allowed me to explore different domains, from radar signal processing and embedded electronics to machine learning, financial systems and distributed computing. I like learning unfamiliar technologies, experimenting with ideas, debugging problems and understanding why something works the way it does.",
-    "Beyond engineering, I enjoy meaningful conversations, humour, exploring new experiences and working with people who have different perspectives.",
+    "I have had the tendency to ask questions that could be left unanswered. The kind that go, ::But why?:: followed by, ::Well, what if...:: and before you know it, three hours have already passed.",
+    "Curiosity can arise out of the blue from an observation, from a discussion, or from nothing at all. For me, there isn't much of an on/off switch in my brain.",
+    "Curiosity about how everything works, and the unexpected connections that lie beneath everything else, are traits which intrigue me very much. I like to venture into unknown territory, to try new things, even make mistakes while learning from my experiences. (Trial and error deserves some credit too..)",
+    "But then, life is not only about wires and displays. I am a football fan, an adventure lover, and a person who likes mountain views – preferably, without getting out of bed at ungodly hours to get them.",
+    "I suppose that's just what I am a person who cannot ignore a question once it fascinates me."
   ],
   approachSteps: [
     { step: "01", label: "Understand the problem" },
@@ -195,9 +197,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    id: "amedha-servo-drives",
+    id: "medha-servo-drives",
     number: "02",
-    organisation: "Amedha Servo Drives",
+    organisation: "Medha Servo Drives",
     role: "Quality Engineering Intern",
     period: "December 2025 – July 2026",
     type: "Quality Engineering, Validation & Process Verification",
@@ -573,360 +575,4 @@ export const PROJECTS: ProjectItem[] = [
       motivation:
         "Combining an interest in electromagnetic/RF environments with environmental data science to explore whether regression and neural network models can accurately track migratory coordinate shifts.",
       proposedSolution:
-        "Preprocess historical barnacle goose migration datasets alongside environmental variables, train Multi-Layer Perceptron (MLP) and Linear Regression models for coordinate prediction, and visualise predicted vs. reference paths geographically using Cartopy.",
-      technicalArchitecture: [
-        "1. Geospatial & Environmental Data Ingestion: Combines migration coordinate records with climate variables and RF exposure context.",
-        "2. Numerical Preprocessing: Cleans and structures spatial features using NumPy.",
-        "3. Predictive Modeling: Evaluates Linear Regression baselines against Multi-Layer Perceptron (MLP) models for latitude and longitude estimation.",
-        "4. Geospatial Visualisation: Maps predicted trajectories against reference migration paths using Cartopy and Matplotlib.",
-      ],
-      implementationDetails: [
-        "Implemented feature preparation and numerical evaluation pipelines in Python using NumPy.",
-        "Trained and compared Linear Regression and Multi-Layer Perceptron models on migration trajectory coordinates.",
-        "Generated geographical migration overlays using Cartopy to visually inspect spatial alignment.",
-      ],
-      technologiesUsed: [
-        "Python",
-        "Multi-Layer Perceptron (MLP)",
-        "Linear Regression",
-        "NumPy",
-        "Matplotlib",
-        "Cartopy",
-      ],
-      resultsAndEvaluation: [
-        "Achieved 0.97% longitude prediction error and 0.36% latitude prediction error as reported in the publication.",
-        "Published at COACONS 2025.",
-      ],
-      myContribution:
-        "Data preprocessing, MLP and Linear Regression model implementation, geospatial Cartopy visualisation, and research paper preparation.",
-      challengesAndLearning:
-        "Working with geospatial coordinates across migratory corridors underscored the importance of proper feature scaling and domain-aware error evaluation.",
-    },
-  },
-  {
-    id: "handwritten-circuit-recognition",
-    number: "02",
-    title: "Handwritten Circuit Recognition and Hardware Validation",
-    shortTitle: "Handwritten Circuit Recognition & Validation",
-    period: "November 2024 – March 2025",
-    status: "Completed",
-    tier: "ai-research",
-    categoryLabel: "AI/ML | Computer Vision | Embedded Systems",
-    categories: ["AI / ML", "Embedded Systems"],
-    shortDescription:
-      "End-to-end computer vision and embedded validation pipeline that recognises hand-drawn electronic circuit diagrams, simulates them in LTSpice, and validates physical behaviour via Raspberry Pi GPIO.",
-    technologies: [
-      "Python",
-      "Machine Learning",
-      "Computer Vision",
-      "LTSpice",
-      "Raspberry Pi",
-      "GPIO",
-    ],
-    keyResults: [
-      "More than 91.6% component recognition accuracy",
-      "97.6% hardware validation agreement with simulation",
-    ],
-    diagramType: "handwritten-circuit",
-    caseStudy: {
-      overview:
-        "Developed a handwritten circuit recognition system that identifies electronic components from hand-drawn diagrams, converts them into digital circuit representations, simulates behaviour in LTSpice, and validates outputs on physical hardware via Raspberry Pi GPIO.",
-      problemStatement:
-        "Handwritten electronic circuit sketches are fast to draw during early design, but translating them manually into digital netlists for simulation and hardware verification is slow and error-prone.",
-      motivation:
-        "Bridging computer vision with physical electronics so a sketch on paper can be verified both in circuit simulation and on real hardware.",
-      proposedSolution:
-        "Combine image processing and machine-learning component classification with digital netlist reconstruction, LTSpice simulation, and Raspberry Pi GPIO hardware-level validation.",
-      technicalArchitecture: [
-        "1. Image Processing & Segmentation: Extracts strokes and candidate component regions from handwritten circuit images.",
-        "2. Component Recognition: Classifies electronic symbols using machine-learning and computer-vision models.",
-        "3. Digital Circuit Representation & LTSpice Simulation: Reconstructs circuit topology for LTSpice electrical simulation.",
-        "4. Hardware Validation: Drives and measures physical circuit responses via Raspberry Pi GPIO pins to compare against simulation.",
-      ],
-      implementationDetails: [
-        "Built Python computer-vision preprocessing and ML classification pipelines for handwritten circuit symbols.",
-        "Generated structured circuit representations evaluated in LTSpice.",
-        "Interfaced Raspberry Pi GPIO pins to test physical circuit responses and quantify agreement against LTSpice simulation results.",
-      ],
-      technologiesUsed: [
-        "Python",
-        "Machine Learning",
-        "Computer Vision",
-        "LTSpice",
-        "Raspberry Pi",
-        "GPIO",
-      ],
-      resultsAndEvaluation: [
-        "Achieved more than 91.6% component recognition accuracy.",
-        "Demonstrated 97.6% agreement between simulated outputs and physical hardware validation.",
-      ],
-      myContribution:
-        "Developed the image-processing and ML recognition workflow, LTSpice simulation verification, and Raspberry Pi GPIO hardware validation tests.",
-      challengesAndLearning:
-        "Handling variations in hand-drawn stroke thickness and symbol orientation required robust preprocessing before classification and topology mapping.",
-    },
-  },
-  {
-    id: "esp32-gesture-automation",
-    number: "04",
-    title: "Gesture-Controlled Home Automation Using ESP32",
-    shortTitle: "ESP32 Gesture-Controlled Automation",
-    period: "Date to be confirmed",
-    status: "Completed",
-    tier: "embedded-cv",
-    categoryLabel: "Embedded Systems | IoT | Digital Electronics",
-    categories: ["Embedded Systems"],
-    shortDescription:
-      "Contactless embedded home automation prototype pairing an APDS-9960 optical gesture sensor over I²C with an ESP32 microcontroller to control connected appliances.",
-    technologies: ["ESP32", "Embedded C", "APDS-9960", "I²C", "Embedded Systems"],
-    keyResults: [
-      "Approximately 1.1-second end-to-end response latency",
-      "Approximately 85% gesture recognition accuracy",
-    ],
-    diagramType: "esp32-gesture",
-    caseStudy: {
-      overview:
-        "Developed a contactless embedded home automation prototype using the APDS-9960 gesture recognition sensor interfaced with an ESP32 microcontroller over I²C.",
-      problemStatement:
-        "Conventional home automation interfaces rely on physical switches or mobile applications, which can be inconvenient when hands are occupied or when quick contactless control is desired.",
-      motivation:
-        "Exploring low-latency optical gesture sensing and deterministic microcontroller control logic on resource-constrained embedded hardware.",
-      proposedSolution:
-        "Interface an APDS-9960 gesture sensor with an ESP32 via I²C, decode directional hand gestures in Embedded C, and map recognised gestures to appliance switching actions.",
-      technicalArchitecture: [
-        "1. Optical Sensing: APDS-9960 detects directional hand movement.",
-        "2. Bus Communication: Transmits sensor readings to ESP32 over I²C.",
-        "3. Embedded Control Logic: Interprets gesture states and triggers appliance control outputs.",
-      ],
-      implementationDetails: [
-        "Configured I²C communication between the APDS-9960 sensor and ESP32 in Embedded C.",
-        "Implemented gesture decoding and debounced state transitions to prevent accidental triggers.",
-        "Mapped distinct directional gestures to home appliance control actions.",
-      ],
-      technologiesUsed: ["ESP32", "Embedded C", "APDS-9960", "I²C", "Embedded Systems"],
-      resultsAndEvaluation: [
-        "Measured approximately 1.1-second response latency from gesture input to appliance actuation.",
-        "Observed approximately 85% gesture recognition accuracy during testing.",
-      ],
-      myContribution:
-        "Sensor interfacing over I²C, Embedded C firmware implementation, gesture-to-action mapping, and latency/accuracy testing.",
-      challengesAndLearning:
-        "Ambient lighting variations and hand distance affected optical sensor readings, reinforcing the need for threshold tuning and state debouncing in embedded firmware.",
-    },
-  },
-  {
-    id: "viola-jones-face-auth",
-    number: "05",
-    title: "Face Authentication and Intruder Detection Using Viola-Jones",
-    shortTitle: "Face Authentication & Intruder Detection",
-    period: "Date to be confirmed",
-    status: "Completed",
-    tier: "embedded-cv",
-    categoryLabel: "Computer Vision | Security | Image Processing",
-    categories: ["AI / ML"],
-    shortDescription:
-      "Classical computer-vision authentication and security workflow using Viola-Jones face detection with consecutive failure tracking and an automatic three-attempt intruder lockout.",
-    technologies: [
-      "Python",
-      "Viola-Jones",
-      "Computer Vision",
-      "Image Processing",
-      "Face Detection",
-    ],
-    keyResults: [
-      "Tested across 25 intruder images in ~3 seconds",
-      "Automatic lockout triggered after 3 consecutive failed attempts",
-    ],
-    diagramType: "viola-jones",
-    caseStudy: {
-      overview:
-        "Developed a face authentication and intruder detection workflow in Python using the Viola-Jones algorithm with consecutive failed-attempt tracking and automatic lockout.",
-      problemStatement:
-        "Basic access-control prototypes often verify identity without accounting for repeated unauthorized access attempts or automated intruder flagging.",
-      motivation:
-        "Implementing a fast, interpretable classical computer-vision detection pipeline paired with deterministic security state-machine logic.",
-      proposedSolution:
-        "Combine Viola-Jones Haar-cascade face detection and authentication checks with an attempt counter that enforces a lockout and flags an intruder after three consecutive unsuccessful attempts.",
-      technicalArchitecture: [
-        "1. Image Input & Face Detection: Locates facial regions using Viola-Jones cascade classifiers.",
-        "2. Authentication Check: Evaluates detected face input against enrolled reference data.",
-        "3. Attempt Counter & Security State: Grants access on valid match or increments failure counter, triggering a three-failure lockout and intruder alert.",
-      ],
-      implementationDetails: [
-        "Implemented Viola-Jones face detection and authentication flow in Python.",
-        "Built state tracking to count consecutive failed attempts and enforce a three-failure lockout.",
-        "Evaluated throughput and lockout behaviour using a test set of 25 intruder images.",
-      ],
-      technologiesUsed: [
-        "Python",
-        "Viola-Jones",
-        "Computer Vision",
-        "Image Processing",
-        "Face Detection",
-      ],
-      resultsAndEvaluation: [
-        "Processed the 25-image intruder test set in approximately 3 seconds.",
-        "Reliably triggered lockout behaviour after three unsuccessful authentication attempts.",
-      ],
-      myContribution:
-        "Implemented the Viola-Jones detection pipeline, authentication state logic, three-failure lockout mechanism, and test evaluation.",
-      challengesAndLearning:
-        "Demonstrated how classical Haar-cascade pipelines achieve rapid CPU execution while highlighting sensitivity to lighting and pose compared to deeper feature representations.",
-    },
-  },
-];
-
-export const PUBLICATIONS: PublicationItem[] = [
-  {
-    id: "pub-icetci-2026",
-    number: "01",
-    title:
-      "Implementation of Range-Doppler Frequency Spectrum Map in FPGA for FMCW Radar Applications",
-    conference: "ICETCI 2026",
-    year: "2026",
-    researchArea: "FPGA Acceleration | Digital Signal Processing | FMCW Radar",
-    abstract:
-      "Presents a hardware-accelerated Range-Doppler frequency spectrum mapping architecture for FMCW radar signal processing on a Xilinx ZCU104 FPGA. Compares a five-stage mono-channel sequential baseline against a PIPELINE- and DATAFLOW-optimised HLS/RTL architecture with 1D/2D FFT and CFAR target detection, achieving approximately 2× faster computation and over 90% resource efficiency.",
-    contribution:
-      "Designed and evaluated the sequential baseline and PIPELINE/DATAFLOW-optimised HLS architectures, integrated AXI-Stream and Verilog RTL interfaces in Vivado on ZCU104, and analysed latency and resource efficiency.",
-  },
-  {
-    id: "pub-coacons-2025",
-    number: "02",
-    title:
-      "AI-Driven Prediction of Bird Migration Paths Under the Influence of RF Exposure and Climate Change",
-    conference: "COACONS 2025",
-    year: "2025",
-    researchArea: "Applied Machine Learning | Environmental & RF Analysis | Geospatial Modeling",
-    abstract:
-      "Investigates geographical migration trajectories of barnacle geese in the context of climate change variables and RF exposure using Multi-Layer Perceptron (MLP) and Linear Regression models, achieving 0.97% longitude prediction error and 0.36% latitude prediction error with Cartopy spatial trajectory visualisations.",
-    contribution:
-      "Implemented the numerical preprocessing pipeline, trained and evaluated MLP and Linear Regression models, and produced geographical trajectory visualisations using Cartopy and Matplotlib.",
-  },
-];
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Programming",
-    subtitle: "Core languages used across firmware, hardware description, and data pipelines",
-    skills: [
-      { name: "C" },
-      { name: "Python" },
-      { name: "Verilog" },
-      { name: "SQL", tag: "Basic" },
-    ],
-  },
-  {
-    title: "AI and Machine Learning",
-    subtitle: "Model development, computer vision, and multi-agent workflows",
-    skills: [
-      { name: "TensorFlow" },
-      { name: "NumPy" },
-      { name: "Pandas" },
-      { name: "Matplotlib" },
-      { name: "Natural Language Processing" },
-      { name: "Machine Learning" },
-      { name: "Computer Vision" },
-      { name: "Generative AI" },
-      { name: "RAG Concepts", tag: "Explored" },
-      { name: "Agentic AI Workflows", tag: "Active" },
-    ],
-  },
-  {
-    title: "Embedded Systems and Digital Design",
-    subtitle: "FPGA design, hardware synthesis, microcontrollers, and circuit simulation",
-    skills: [
-      { name: "FPGA" },
-      { name: "Xilinx Vivado" },
-      { name: "C for HLS" },
-      { name: "Verilog RTL" },
-      { name: "ESP32" },
-      { name: "APDS-9960" },
-      { name: "Raspberry Pi" },
-      { name: "I²C" },
-      { name: "Proteus" },
-      { name: "MATLAB" },
-    ],
-  },
-  {
-    title: "Data Engineering and Distributed Systems",
-    subtitle: "Event streaming, analytical storage, and reconciliation pipelines",
-    skills: [
-      { name: "Apache Kafka" },
-      { name: "Apache Avro" },
-      { name: "Apache Iceberg" },
-      { name: "Trino" },
-      { name: "Webhooks" },
-      { name: "REST APIs" },
-      { name: "Distributed Processing" },
-      { name: "Data Reconciliation" },
-      { name: "Event-Driven Architecture" },
-    ],
-  },
-  {
-    title: "Tools and Development Environment",
-    subtitle: "Daily operating environments, version control, and system validation",
-    skills: [
-      { name: "Linux", tag: "Currently Used" },
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "VS Code" },
-      { name: "Docker" },
-      { name: "System Testing", tag: "Currently Used" },
-      { name: "Debugging" },
-      { name: "Log Analysis", tag: "Currently Used" },
-      { name: "Automation", tag: "Currently Used" },
-    ],
-  },
-];
-
-export const LEADERSHIP_ROLES: LeadershipItem[] = [
-  {
-    title: "Dastaan — National-Level Multifest",
-    role: "Fest Chairperson",
-    organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
-    highlights: [
-      "Event leadership and cross-team coordination",
-      "End-to-end planning and operational execution",
-      "Sponsorship outreach and client engagement",
-      "Budget coordination and resource allocation",
-      "Stakeholder communication across student and institutional teams",
-    ],
-  },
-  {
-    title: "Aarohan — Annual School Science Fest",
-    role: "Overall Coordinator",
-    highlights: [
-      "Event management and scheduling",
-      "Student team leadership and task delegation",
-      "Inter-team coordination and live execution",
-    ],
-  },
-  {
-    title: "Prakalp — National Science Exhibition",
-    role: "Overall Coordinator",
-    highlights: [
-      "Exhibition planning and logistical coordination",
-      "On-ground event execution",
-      "Collaboration with participating teams and exhibitors",
-    ],
-  },
-];
-
-export const CURRENTLY_EXPLORING = [
-  "Generative AI and RAG architectures",
-  "Multi-agent systems",
-  "Distributed data processing",
-  "Financial technology systems",
-  "Linux-based automation and testing",
-  "Embedded systems and FPGA optimisation",
-];
-
-export const OPEN_ROLES = [
-  "AI/ML opportunities",
-  "Embedded Systems opportunities",
-  "Software Engineering roles",
-  "Data Engineering opportunities",
-  "System Testing and Automation roles",
-  "Research collaborations",
-];
+        "Preprocess historical barnacle goose migration datasets alongside environmental variables, train Multi-Layer Perceptron (MLP) and Linear Regression models for coordinate

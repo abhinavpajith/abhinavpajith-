@@ -17,6 +17,10 @@ const PROFILE_PHOTO_PATHS = [
   "/images/abhinav-photo1.jpg",
   "/abhinavpajith-/images/abhinav-photo1.png",
   "/images/abhinav-photo1.png",
+  "/abhinavpajith-/images/abhinav-photo1.jpeg",
+  "/images/abhinav-photo1.jpeg",
+  "/abhinavpajith-/images/abhinav-photo1.webp",
+  "/images/abhinav-photo1.webp",
 ];
 
 const CHARACTER_PATHS = [
@@ -103,6 +107,8 @@ export default function Hero() {
             <img
               src={PROFILE_PHOTO_PATHS[photoIdx]}
               alt="Abhinav P Ajith"
+              loading="eager"
+              decoding="async"
               onError={handlePhotoError}
               className="h-full w-full object-cover"
             />
@@ -133,7 +139,7 @@ export default function Hero() {
             className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
             style={{
               fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(6.5rem, 14.8vw, 18rem)",
+              fontSize: "clamp(3.75rem, 13.8vw, 15rem)",
             }}
           >
             ABHINAV
@@ -166,6 +172,8 @@ export default function Hero() {
               <img
                 src={CHARACTER_PATHS[charIdx]}
                 alt="Abhinav P Ajith Illustrated Portrait"
+                loading="eager"
+                decoding="async"
                 onError={handleCharError}
                 className="animate-hero-float h-[380px] sm:h-[490px] lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.38)]"
               />
@@ -202,7 +210,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#121212] shadow-lg transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#121212] shadow-lg transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               <span>Explore my work</span>
               <ArrowRight className="h-4 w-4 text-[#E84C22] transition-transform group-hover:translate-x-0.5" />
@@ -210,7 +218,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center py-1.5 text-xs sm:text-sm font-medium text-white underline decoration-white/75 underline-offset-4 hover:decoration-white"
+              className="inline-flex items-center py-1.5 text-xs sm:text-sm font-medium text-white underline decoration-white/75 underline-offset-4 hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded"
             >
               Drop me a Line!
             </a>
@@ -235,7 +243,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* RIGHT INSET PURE WHITE PANEL (No scrollbars, tightened top nav spacing) */}
+      {/* RIGHT INSET PURE WHITE PANEL */}
       <motion.aside
         initial={{ opacity: 0, x: 18 }}
         animate={{ opacity: 1, x: 0 }}
@@ -248,7 +256,7 @@ export default function Hero() {
           onMouseLeave={() => setHoveredNav(null)}
           className="relative flex items-center justify-between gap-0.5 text-xs font-medium border-b border-black/10 pb-2.5"
         >
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {PANEL_NAV_LINKS.map((link) => {
               const isHovered = hoveredNav === link.href;
               return (
@@ -282,7 +290,7 @@ export default function Hero() {
               );
             })}
           </AnimatePresence>
-        </nav> 
+        </nav>
 
         {/* 2. MIDDLE INTRO & DOMAIN PILLS */}
         <div className="my-auto py-2 space-y-3.5">
@@ -315,7 +323,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* 3. BOTTOM RÉSUMÉ CARD */}
+        {/* 3. BOTTOM RESUME CARD */}
         <div className="space-y-1.5">
           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
             Resume
@@ -327,14 +335,14 @@ export default function Hero() {
                 Abhinav P Ajith
               </h3>
               <p className="text-[11px] xl:text-xs text-[#52525B] mt-0.5 leading-snug">
-                •{" "} Engineering •{" "} Data Analytics •{" "} Product &amp; Business Analysis 
+                • Engineering • Data Analytics • Product &amp; Business Analysis
               </p>
             </div>
 
             <button
               type="button"
               onClick={handleResumeDownload}
-              className="group flex w-full items-center justify-between rounded-full bg-[#121212] pl-5 pr-1.5 py-2 text-xs xl:text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="group flex w-full items-center justify-between rounded-full bg-[#121212] pl-5 pr-1.5 py-2 text-xs xl:text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E84C22]"
             >
               <span className="inline-flex items-center gap-2">
                 Download Resume

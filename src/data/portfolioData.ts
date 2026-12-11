@@ -150,7 +150,8 @@ export const HERO_DATA = {
 };
 
 export const ABOUT_DATA = {
-  title: "It usually starts with a ::Wait::, but ::why?::",
+  eyebrow: "01 · About Me",
+  title: "It usually starts with a 'Wait, but why?'",
   paragraphs: [
     "I've always been the person who doesn't quite stop at the first answer. A random observation, an interesting conversation, or even the smallest everyday occurrence can leave me with a dozen questions.",
     "One question leads to another, and before I realise it, I'm researching something I knew absolutely nothing about a few hours ago. Sometimes it leads to an idea, sometimes an experiment, and occasionally, a completely unexpected rabbit hole.",
@@ -158,12 +159,47 @@ export const ABOUT_DATA = {
     "Outside all that, I'm a football enthusiast, an adventure lover, and someone who enjoys mountain views (preferably without the painfully early morning trek).",
     "I suppose that's just what I am a person who cannot ignore a question once it fascinates me.",
   ],
-  approachSteps: [
-    { step: "01", label: "Understand the problem" },
-    { step: "02", label: "Explore the possibilities" },
-    { step: "03", label: "Build the system" },
-    { step: "04", label: "Test what actually works" },
+  sidesHeading: "Four sides of me.",
+  sidesSubtitle: "A little more than what meets the eye.",
+  fourSides: [
+    {
+      id: "01",
+      number: "01",
+      title: "The Questioner",
+      subtitle: "Always asking how and why.",
+      description:
+        "One small observation can turn into hours of exploring, experimenting and finding answers. I'm rarely satisfied with just knowing what something does; I want to understand how and why it works.",
+    },
+    {
+      id: "02",
+      number: "02",
+      title: "The Midnight Thinker",
+      subtitle: "Sleepy, but never out of thoughts.",
+      description:
+        "From geopolitics and world affairs to football debates and F1 race strategies, my mind has a habit of switching tracks just when it's time to sleep. Hehe!",
+    },
+    {
+      id: "03",
+      number: "03",
+      title: "The Connector",
+      subtitle: "People, conversations & coffee.",
+      description:
+        "I enjoy meeting new people, building connections and turning a quick introduction into a lasting conversation. Add a cup of coffee and a game of foosball, and you've probably found my kind of networking.",
+    },
+    {
+      id: "04",
+      number: "04",
+      title: "The Spontaneous Dreamer",
+      subtitle: "A diary full of plans. Hehe!",
+      description:
+        "My diary has mountains to visit, football matches to play and trips to take. Somehow, the plans don't always happen — but something unexpected usually does. And those unplanned moments often make the day worth remembering.",
+    },
   ],
+  closing: {
+    statement: "Tomorrow is another adventure.",
+    supporting:
+      "New energy, new hopes, new questions. And hopefully, a little closer to yesterday's unfinished plans.",
+  },
 };
 
 export const EXPERIENCES: ExperienceItem[] = [

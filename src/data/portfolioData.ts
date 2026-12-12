@@ -71,6 +71,10 @@ export interface ExperienceItem {
   role: string;
   period: string;
   type: string;
+  location?: string;
+  highlightMetric?: string;
+  highlightLabel?: string;
+  impactNote?: string;
   summary: string;
   responsibilities: string[];
   technicalExposure: string[];
@@ -210,6 +214,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Programming & Automation Intern",
     period: "September 2026 – Present",
     type: "System-Level Engineering & Testing",
+    location: "Bengaluru", // TODO: Update city / work mode if needed
+    highlightMetric: "08", // TODO: Replace with a real metric (e.g., "15+" test suites or "99%" pass rate)
+    highlightLabel: "core validation & automation workflows",
+    impactNote: "", // TODO: Optional 1-line outcome (e.g., "Automated server log parsing across Linux test runs, cutting manual triage time.")
     summary:
       "Currently working in the area of programming, automation and system architecture testing in a Linux/server environment.",
     responsibilities: [
@@ -238,6 +246,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Quality Engineering Intern",
     period: "December 2025 – July 2026",
     type: "Quality Engineering, Validation & Process Verification",
+    location: "Hyderabad", // TODO: Update city / work mode if needed
+    highlightMetric: "8 Mo", // TODO: Replace with a real metric (e.g., "100%" spec compliance or parameter count)
+    highlightLabel: "hardware-software verification cycle",
+    impactNote: "", // TODO: Optional 1-line outcome from your verification & root-cause analysis work
     summary:
       "Worked on quality engineering, testing, validation and structured engineering processes across hardware-software verification workflows.",
     responsibilities: [

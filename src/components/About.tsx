@@ -43,8 +43,8 @@ export default function About() {
             className="md:col-span-6 space-y-5 max-w-xl"
           >
             <div className="inline-flex items-center gap-2.5">
-              <span className="h-[1.5px] w-6 bg-[#E84C22]" />
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#E84C22]">
+              <span className="h-[2px] w-7 bg-[#E84C22]" />
+              <p className="font-mono text-sm font-semibold uppercase tracking-widest text-[#E84C22]">
                 {ABOUT_DATA.eyebrow}
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function About() {
               delay: shouldReduceMotion ? 0 : 0.12,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="md:col-span-6 md:mt-22 lg:mt-24"
+            className="md:col-span-6 md:mt-22 lg:mt-28"
           >
             <div className="relative rounded-[24px] bg-white border border-black/[0.09] shadow-[0_14px_38px_rgba(18,18,18,0.06)] overflow-hidden">
               {/* Top Signature Electric Vermilion Accent Bar */}

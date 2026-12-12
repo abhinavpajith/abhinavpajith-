@@ -33,6 +33,7 @@ export interface ProjectItem {
   period: string;
   status: string;
   role?: string;
+  affiliation?: string;
   publication?: string;
   tier: "featured" | "ai-research" | "embedded-cv";
   categoryLabel: string;
@@ -265,6 +266,16 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
+export const PROJECTS_HEADER = {
+  eyebrow: "03 · Things I've Built",
+  title: "Okay, so here's what I've been up to.",
+  paragraphs: [
+    "I've never been very good at leaving an interesting question alone. I like pulling things apart, understanding what's happening underneath, and seeing whether I can make something work a little differently.",
+    "That habit has taken me through quite a few unexpected directions. Some taught me new skills, some tested my patience, and all of them left me with something new to learn.",
+    "This is a collection of those journeys.",
+  ],
+};
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: "payment-reconciliation",
@@ -273,6 +284,8 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Distributed Payment Reconciliation Architecture",
     period: "September 2026 – Present",
     status: "Ongoing",
+    role: "Individual",
+    affiliation: "Thoughts while sitting home",
     tier: "featured",
     categoryLabel: "FinTech | Data Engineering | Distributed Systems",
     categories: ["Software / Data Engineering"],
@@ -357,6 +370,8 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "FPGA Range-Doppler Processing for FMCW Radar",
     period: "September 2025 – May 2026",
     status: "Completed and Published",
+    role: "Team Lead, Group of 3",
+    affiliation: "Amrita Vishwa Vidyapeetham",
     publication: "ICETCI 2026",
     tier: "featured",
     categoryLabel: "FPGA | Embedded Systems | Digital Signal Processing",
@@ -416,7 +431,7 @@ export const PROJECTS: ProjectItem[] = [
         "Research findings accepted and published at ICETCI 2026.",
       ],
       myContribution:
-        "Designed and implemented the HLS signal-processing kernels, integrated Verilog RTL and AXI-Stream interfaces in Vivado, benchmarked Architecture A1 vs. A2, and co-authored the ICETCI 2026 paper.",
+        "Led the 3-member team; designed and implemented the HLS signal-processing kernels, integrated Verilog RTL and AXI-Stream interfaces in Vivado, benchmarked Architecture A1 vs. A2, and co-authored the ICETCI 2026 paper.",
       challengesAndLearning:
         "Managing streaming data dependencies across 1D and 2D FFT stages under DATAFLOW constraints highlighted how memory partitioning and AXI-Stream backpressure directly govern hardware throughput.",
     },
@@ -427,7 +442,9 @@ export const PROJECTS: ProjectItem[] = [
     title: "Borrower Entity Resolution Across Fragmented Credit Bureau Records",
     shortTitle: "Borrower Entity Resolution Engine",
     period: "October 2026 – Present",
-    status: "In Development",
+    status: "In-Progress",
+    role: "Individual",
+    affiliation: "Thoughts while sitting home",
     tier: "featured",
     categoryLabel: "FinTech | Data Engineering | Entity Resolution",
     categories: ["Software / Data Engineering", "AI / ML"],
@@ -496,7 +513,7 @@ export const PROJECTS: ProjectItem[] = [
         "Probabilistic Matching",
       ],
       resultsAndEvaluation: [
-        "System is actively in development; initial normalisation and fuzzy similarity modules are implemented while end-to-end threshold calibration and API integration are in progress.",
+        "System is actively in progress; initial normalisation and fuzzy similarity modules are implemented while end-to-end threshold calibration and API integration are underway.",
       ],
       myContribution:
         "Designing the 7-stage resolution architecture, building Python normalisation and similarity scoring prototypes, and structuring the PostgreSQL/FastAPI service design.",
@@ -509,9 +526,10 @@ export const PROJECTS: ProjectItem[] = [
     number: "08",
     title: "AI-Powered Multi-Agent Travel Planning System",
     shortTitle: "Multi-Agent Travel Planning Platform",
-    period: "2026 – Present",
-    status: "In Development",
-    role: "Team Leader, 5-member team",
+    period: "May 2026 – August 2026",
+    status: "Completed",
+    role: "Team Lead, Group of 5",
+    affiliation: "BITS School of Management - Degree & Certification Course",
     tier: "featured",
     categoryLabel: "Generative AI | Agentic AI | Multi-Agent Systems",
     categories: ["Agentic AI", "AI / ML", "Software / Data Engineering"],
@@ -529,24 +547,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     keyResults: [
       "12-agent hub-and-spoke architecture led by a central Travel Coordinator",
-      "Leading a 5-member engineering team across architecture and agent integration",
+      "Led a 5-member team across architecture, shared state, and agent integration",
       "Incorporates shared state, conflict detection, and human-in-the-loop validation",
     ],
     diagramType: "multi-agent-travel",
-    implementationStatusNote: {
-      implemented: [
-        "System architecture blueprint, shared state schema, and LangGraph orchestration graph.",
-        "Core Travel Coordinator delegation logic and initial specialised agent prototypes.",
-      ],
-      plannedOrInProgress: [
-        "Full integration of all 11 domain agents with live tool calling and MCP connectors.",
-        "Automated Playwright browser data collection workflows and budget/schedule conflict resolution.",
-        "Human-in-the-loop approval checkpoints prior to final itinerary consolidation.",
-      ],
-    },
     caseStudy: {
       overview:
-        "Developing an AI-powered multi-agent travel planning platform where 11 specialised agents collaborate under a central Travel Coordinator to generate consistent, budget-aligned travel itineraries.",
+        "Built an AI-powered multi-agent travel planning platform where 11 specialised domain agents collaborate under a central Travel Coordinator to generate consistent, budget-aligned travel itineraries.",
       problemStatement:
         "Travel planning requires coordinating interdependent constraints across destinations, flights, hotels, budgets, weather, visas, food, activities, safety, packing, and local transportation. Conventional platforms present disconnected search results, leaving users to manually resolve schedule and budget conflicts.",
       motivation:
@@ -561,8 +568,8 @@ export const PROJECTS: ProjectItem[] = [
       ],
       implementationDetails: [
         "Defined typed shared-state structures in Python and LangGraph so specialist agents read and update structured itinerary segments without overwriting peer outputs.",
-        "Designed conflict-detection rules allowing the Budget Agent and Weather Agent to flag infeasible plans back to the Travel Coordinator.",
-        "Coordinating a 5-member team across agent modules, tool integrations, and validation workflows.",
+        "Implemented conflict-detection rules allowing the Budget Agent and Weather Agent to flag infeasible plans back to the Travel Coordinator.",
+        "Integrated live tool calling, MCP connectors, Playwright browser workflows, and human-in-the-loop approval checkpoints across a 5-member team.",
       ],
       technologiesUsed: [
         "Python",
@@ -575,12 +582,13 @@ export const PROJECTS: ProjectItem[] = [
         "Human-in-the-Loop",
       ],
       resultsAndEvaluation: [
-        "Project is actively in development; core coordinator orchestration and agent interfaces are built while full tool integrations, Playwright workflows, and end-to-end conflict resolution are under active development.",
+        "Successfully delivered a 12-agent hub-and-spoke orchestration system capable of generating conflict-checked, budget-aware multi-day travel itineraries.",
+        "Validated shared-state consistency and cross-agent constraint resolution across all 11 specialist modules.",
       ],
       myContribution:
-        "Serving as Team Leader of the 5-member team; leading system architecture design, LangGraph shared-state coordination, and integration across all agent modules.",
+        "Served as Team Lead for the 5-member group; led system architecture design, LangGraph shared-state coordination, conflict-resolution logic, and integration across all agent modules.",
       challengesAndLearning:
-        "Coordinating 11 specialist agents requires strict state boundaries and deterministic conflict-resolution passes so parallel agent outputs remain consistent with total budget and transit timing.",
+        "Coordinating 11 specialist agents required strict state boundaries and deterministic conflict-resolution passes so parallel agent outputs remained consistent with total budget and transit timing.",
     },
   },
   {
@@ -589,7 +597,9 @@ export const PROJECTS: ProjectItem[] = [
     title: "AI-Driven Prediction of Bird Migration Paths Under the Influence of RF Exposure and Climate Change",
     shortTitle: "Bird Migration Prediction (RF & Climate)",
     period: "November 2024 – January 2025",
-    status: "Completed and Published",
+    status: "Completed",
+    role: "Team Lead, Group of 3",
+    affiliation: "Amrita Vishwa Vidyapeetham",
     publication: "COACONS 2025",
     tier: "ai-research",
     categoryLabel: "Machine Learning | Research | RF and Environmental Analysis",
@@ -644,7 +654,7 @@ export const PROJECTS: ProjectItem[] = [
         "Published at COACONS 2025.",
       ],
       myContribution:
-        "Data preprocessing, MLP and Linear Regression model implementation, geospatial Cartopy visualisation, and research paper preparation.",
+        "Led the 3-member research group; handled data preprocessing, MLP and Linear Regression model implementation, geospatial Cartopy visualisation, and research paper preparation.",
       challengesAndLearning:
         "Working with geospatial coordinates across migratory corridors underscored the importance of proper feature scaling and domain-aware error evaluation.",
     },
@@ -656,46 +666,54 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Handwritten Circuit Recognition & Validation",
     period: "November 2024 – March 2025",
     status: "Completed",
+    role: "Team Member, Group of 4",
+    affiliation: "Google Certification Course (Online - Coursera)",
     tier: "ai-research",
     categoryLabel: "AI/ML | Computer Vision | Embedded Systems",
     categories: ["AI / ML", "Embedded Systems"],
     shortDescription:
-      "End-to-end computer vision and embedded validation pipeline that recognises hand-drawn electronic circuit diagrams, simulates them in LTSpice, and validates physical behaviour via Raspberry Pi GPIO.",
+      "End-to-end computer vision and embedded verification pipeline built with Python, OpenCV, ML classifiers, LTSpice, and Raspberry Pi GPIO—recognising hand-drawn electronic components at >91.6% accuracy, reconstructing digital netlists for simulation, and achieving 97.6% output agreement on physical hardware.",
     technologies: [
       "Python",
+      "OpenCV",
       "Machine Learning",
       "Computer Vision",
+      "NumPy",
       "LTSpice",
       "Raspberry Pi",
       "GPIO",
     ],
     keyResults: [
-      "More than 91.6% component recognition accuracy",
-      "97.6% hardware validation agreement with simulation",
+      "91.6%+ component classification accuracy across hand-drawn circuit symbols",
+      "97.6% hardware validation agreement with LTSpice simulation outputs",
+      "Automated pipeline from Python/OpenCV segmentation to Raspberry Pi GPIO verification",
     ],
     diagramType: "handwritten-circuit",
     caseStudy: {
       overview:
-        "Developed a handwritten circuit recognition system that identifies electronic components from hand-drawn diagrams, converts them into digital circuit representations, simulates behaviour in LTSpice, and validates outputs on physical hardware via Raspberry Pi GPIO.",
+        "Built an end-to-end handwritten circuit recognition and hardware verification pipeline using Python, OpenCV, Machine Learning, LTSpice, and Raspberry Pi GPIO. The system extracts hand-drawn electronic symbols from paper sketches (>91.6% recognition accuracy), reconstructs digital circuit netlists for electrical simulation in LTSpice, and validates physical circuit outputs via Raspberry Pi GPIO pins with 97.6% simulation-to-hardware agreement.",
       problemStatement:
-        "Handwritten electronic circuit sketches are fast to draw during early design, but translating them manually into digital netlists for simulation and hardware verification is slow and error-prone.",
+        "Handwritten electronic circuit sketches are fast to draw during early prototyping, but manually translating pen-and-paper schematics into digital netlists for SPICE simulation and physical breadboard verification is slow and error-prone.",
       motivation:
-        "Bridging computer vision with physical electronics so a sketch on paper can be verified both in circuit simulation and on real hardware.",
+        "Bridging computer vision with electrical simulation and embedded GPIO instrumentation so a hand-drawn schematic can be verified both mathematically in LTSpice and physically on real hardware.",
       proposedSolution:
-        "Combine image processing and machine-learning component classification with digital netlist reconstruction, LTSpice simulation, and Raspberry Pi GPIO hardware-level validation.",
+        "Combine OpenCV image thresholding and contour segmentation with a Python ML symbol classifier (>91.6% accuracy), convert detected nodes into digital circuit representations for LTSpice simulation, and drive/read physical test points via Raspberry Pi GPIO pins (97.6% match).",
       technicalArchitecture: [
-        "1. Image Processing & Segmentation: Extracts strokes and candidate component regions from handwritten circuit images.",
-        "2. Component Recognition: Classifies electronic symbols using machine-learning and computer-vision models.",
-        "3. Digital Circuit Representation & LTSpice Simulation: Reconstructs circuit topology for LTSpice electrical simulation.",
-        "4. Hardware Validation: Drives and measures physical circuit responses via Raspberry Pi GPIO pins to compare against simulation.",
+        "1. Image Preprocessing & Segmentation (Python + OpenCV + NumPy): Applies adaptive thresholding, noise filtering, and contour extraction to isolate hand-drawn component strokes and wiring nodes.",
+        "2. ML Component Classification (>91.6% Accuracy): Classifies segmented electronic symbols (resistors, sources, and passive/active elements) and maps node connectivity.",
+        "3. Digital Netlist & LTSpice Simulation: Reconstructs the circuit topology into a structured digital representation and simulates expected node voltages and electrical responses in LTSpice.",
+        "4. Raspberry Pi GPIO Hardware Validation (97.6% Agreement): Drives test signals and reads physical circuit responses through Raspberry Pi GPIO pins, comparing measured hardware outputs against LTSpice simulation benchmarks.",
       ],
       implementationDetails: [
-        "Built Python computer-vision preprocessing and ML classification pipelines for handwritten circuit symbols.",
-        "Generated structured circuit representations evaluated in LTSpice.",
-        "Interfaced Raspberry Pi GPIO pins to test physical circuit responses and quantify agreement against LTSpice simulation results.",
+        "Engineered Python and OpenCV preprocessing routines (binarisation, morphological cleanup, bounding-box extraction) to normalise variations in pen stroke thickness and sketch angle.",
+        "Trained and evaluated the ML symbol classifier in Python, achieving >91.6% component recognition accuracy across test sketches.",
+        "Translated recognised circuit topologies into LTSpice schematics to obtain baseline voltage/logic simulation values.",
+        "Programmed Raspberry Pi GPIO test scripts in Python to excite physical breadboard circuits, capture real-time pin responses, and verify a 97.6% match against LTSpice predictions.",
       ],
       technologiesUsed: [
         "Python",
+        "OpenCV",
+        "NumPy",
         "Machine Learning",
         "Computer Vision",
         "LTSpice",
@@ -703,13 +721,13 @@ export const PROJECTS: ProjectItem[] = [
         "GPIO",
       ],
       resultsAndEvaluation: [
-        "Achieved more than 91.6% component recognition accuracy.",
-        "Demonstrated 97.6% agreement between simulated outputs and physical hardware validation.",
+        "Achieved >91.6% electronic component recognition accuracy from hand-drawn circuit images using Python, OpenCV, and ML classification.",
+        "Recorded 97.6% output agreement between LTSpice electrical simulations and physical hardware measurements captured via Raspberry Pi GPIO.",
       ],
       myContribution:
-        "Developed the image-processing and ML recognition workflow, LTSpice simulation verification, and Raspberry Pi GPIO hardware validation tests.",
+        "Collaborated within a 4-member team; developed the Python/OpenCV image-segmentation and ML classification pipeline, configured LTSpice simulation checks, and executed Raspberry Pi GPIO hardware validation tests.",
       challengesAndLearning:
-        "Handling variations in hand-drawn stroke thickness and symbol orientation required robust preprocessing before classification and topology mapping.",
+        "Handling variations in hand-drawn stroke thickness, junction overlaps, and symbol orientation required careful OpenCV morphological preprocessing before classification and netlist reconstruction.",
     },
   },
   {
@@ -717,8 +735,10 @@ export const PROJECTS: ProjectItem[] = [
     number: "04",
     title: "Gesture-Controlled Home Automation Using ESP32",
     shortTitle: "ESP32 Gesture-Controlled Automation",
-    period: "Date to be confirmed",
+    period: "March 2024 – May 2024",
     status: "Completed",
+    role: "Team Lead, Group of 3",
+    affiliation: "Amrita Vishwa Vidyapeetham",
     tier: "embedded-cv",
     categoryLabel: "Embedded Systems | IoT | Digital Electronics",
     categories: ["Embedded Systems"],
@@ -755,7 +775,7 @@ export const PROJECTS: ProjectItem[] = [
         "Observed approximately 85% gesture recognition accuracy during testing.",
       ],
       myContribution:
-        "Sensor interfacing over I²C, Embedded C firmware implementation, gesture-to-action mapping, and latency/accuracy testing.",
+        "Led the 3-member team; handled APDS-9960 sensor interfacing over I²C, Embedded C firmware implementation, gesture-to-action mapping, and latency/accuracy testing.",
       challengesAndLearning:
         "Ambient lighting variations and hand distance affected optical sensor readings, reinforcing the need for threshold tuning and state debouncing in embedded firmware.",
     },
@@ -765,8 +785,10 @@ export const PROJECTS: ProjectItem[] = [
     number: "05",
     title: "Face Authentication and Intruder Detection Using Viola-Jones",
     shortTitle: "Face Authentication & Intruder Detection",
-    period: "Date to be confirmed",
+    period: "Sept 2025 – Oct 2025",
     status: "Completed",
+    role: "Team Member, Group of 3",
+    affiliation: "Amrita Vishwa Vidyapeetham",
     tier: "embedded-cv",
     categoryLabel: "Computer Vision | Security | Image Processing",
     categories: ["AI / ML"],
@@ -815,7 +837,7 @@ export const PROJECTS: ProjectItem[] = [
         "Reliably triggered lockout behaviour after three unsuccessful authentication attempts.",
       ],
       myContribution:
-        "Implemented the Viola-Jones detection pipeline, authentication state logic, three-failure lockout mechanism, and test evaluation.",
+        "Collaborated in a 3-member team; implemented the Viola-Jones detection pipeline, authentication state logic, three-failure lockout mechanism, and test evaluation.",
       challengesAndLearning:
         "Demonstrated how classical Haar-cascade pipelines achieve rapid CPU execution while highlighting sensitivity to lighting and pose compared to deeper feature representations.",
     },

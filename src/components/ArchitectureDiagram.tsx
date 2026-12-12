@@ -1,415 +1,460 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { ProjectItem } from "@/data/portfolioData";
 
-interface Props {
+interface ArchitectureDiagramProps {
   type: ProjectItem["diagramType"];
 }
 
-export default function ArchitectureDiagram({ type }: Props) {
-  const [selectedAgent, setSelectedAgent] = useState<string>("Flight Agent");
-
-  if (type === "fmcw-radar") {
-    const stages = [
-      "Radar Signal Input",
-      "Signal Processing",
-      "1D / 2D FFT",
-      "Range-Doppler Map",
-      "CFAR",
-      "Target Detection",
-    ];
-    return (
-      <div className="space-y-5">
-        <div className="rounded-xl bg-slate-900 p-5 border border-slate-800">
-          <p className="font-mono text-xs text-sky-400 mb-4">
-            FMCW RADAR HARDWARE SIGNAL-PROCESSING PIPELINE (ZCU104)
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {stages.map((stage, idx) => (
-              <React.Fragment key={stage}>
-                <div className="px-3 py-2 rounded-lg bg-slate-800 border border-sky-500/30 text-xs font-mono text-slate-100">
-                  {stage}
-                </div>
-                {idx < stages.length - 1 && (
-                  <span className="text-sky-400 font-mono text-sm">→</span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-
-        {/* Architecture A1 vs A2 Comparison */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <span className="font-mono text-[11px] font-semibold uppercase text-slate-500">
-              Architecture A1 · Baseline
-            </span>
-            <h5 className="text-sm font-bold text-slate-900 mt-1">
-              Five-Stage Mono-Channel Sequential Baseline
-            </h5>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600">
-              <li>• Sequential execution across radar processing stages</li>
-              <li>• Established reference latency and resource profile</li>
-              <li>• Stage-by-stage bottleneck characterisation</li>
-            </ul>
-          </div>
-          <div className="rounded-xl bg-sky-50/70 border border-sky-200 p-4">
-            <span className="font-mono text-[11px] font-semibold uppercase text-sky-700">
-              Architecture A2 · Hardware Optimised
-            </span>
-            <h5 className="text-sm font-bold text-slate-900 mt-1">
-              PIPELINE &amp; DATAFLOW Accelerated Architecture
-            </h5>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-slate-700">
-              <li>• Applied HLS PIPELINE and DATAFLOW optimisations</li>
-              <li>• Concurrent task execution across AXI-Stream interfaces</li>
-              <li>• ~2× faster computation &amp; &gt;90% reported resource efficiency</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "handwritten-circuit") {
-    const steps = [
-      "Handwritten Circuit",
-      "Image Processing",
-      "Component Recognition",
-      "Digital Circuit Representation",
-      "LTSpice Simulation",
-      "Hardware Validation (RPi GPIO)",
-    ];
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800">
-        <p className="font-mono text-xs text-sky-400 mb-4">
-          VISION-TO-SILICON VALIDATION WORKFLOW
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          {steps.map((step, idx) => (
-            <React.Fragment key={step}>
-              <div className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-100">
-                {step}
-              </div>
-              {idx < steps.length - 1 && (
-                <span className="text-sky-400 font-mono text-sm">→</span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "bird-migration") {
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-xs text-sky-400">
-            GEOSPATIAL MIGRATION &amp; ENVIRONMENTAL MODEL WORKFLOW
-          </p>
-          <span className="font-mono text-[11px] text-slate-400">
-            Barnacle Geese · Cartopy + MLP / Linear Regression
-          </span>
-        </div>
-
-        {/* Stylised Cartopy Coordinate Trajectory Visual */}
-        <svg
-          viewBox="0 0 520 150"
-          className="w-full h-auto rounded-lg bg-slate-950 border border-slate-800"
-          role="img"
-          aria-label="Reference versus predicted barnacle goose migration trajectory"
-        >
-          <line x1="0" y1="38" x2="520" y2="38" stroke="#1E293B" strokeDasharray="3 3" />
-          <line x1="0" y1="75" x2="520" y2="75" stroke="#1E293B" strokeDasharray="3 3" />
-          <line x1="0" y1="112" x2="520" y2="112" stroke="#1E293B" strokeDasharray="3 3" />
-          <line x1="130" y1="0" x2="130" y2="150" stroke="#1E293B" strokeDasharray="3 3" />
-          <line x1="260" y1="0" x2="260" y2="150" stroke="#1E293B" strokeDasharray="3 3" />
-          <line x1="390" y1="0" x2="390" y2="150" stroke="#1E293B" strokeDasharray="3 3" />
-
-          {/* Reference Trajectory */}
-          <path
-            d="M 45 118 Q 165 92, 265 68 T 475 30"
-            fill="none"
-            stroke="#94A3B8"
-            strokeWidth="2"
-          />
-          {/* Predicted Trajectory */}
-          <path
-            d="M 45 120 Q 168 89, 268 66 T 475 32"
-            fill="none"
-            stroke="#38BDF8"
-            strokeWidth="2.2"
-            strokeDasharray="6 3"
-          />
-
-          <circle cx="45" cy="118" r="4" fill="#94A3B8" />
-          <circle cx="475" cy="32" r="4" fill="#38BDF8" />
-
-          <text x="16" y="20" fill="#64748B" fontSize="9" fontFamily="monospace">
-            Lat / Lon Corridor (Cartopy Projection)
-          </text>
-          <text x="295" y="124" fill="#94A3B8" fontSize="9" fontFamily="monospace">
-            — Reference Migration Path
-          </text>
-          <text x="295" y="138" fill="#38BDF8" fontSize="9" fontFamily="monospace">
-            -- Model Prediction (0.36% Lat / 0.97% Lon Err)
-          </text>
-        </svg>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-200">
-          <span className="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">
-            Geospatial + Climate + RF Context
-          </span>
-          <span className="text-sky-400">→</span>
-          <span className="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">
-            NumPy Preprocessing
-          </span>
-          <span className="text-sky-400">→</span>
-          <span className="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">
-            MLP &amp; Linear Regression
-          </span>
-          <span className="text-sky-400">→</span>
-          <span className="px-2.5 py-1.5 rounded bg-slate-800 border border-sky-500/40">
-            Cartopy Trajectory Evaluation
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "esp32-gesture") {
-    const steps = [
-      "Hand Gesture",
-      "APDS-9960 Sensor",
-      "I²C Bus",
-      "ESP32 Control Logic",
-      "Home Appliance",
-    ];
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800">
-        <p className="font-mono text-xs text-sky-400 mb-4">
-          CONTACTLESS EMBEDDED CONTROL PIPELINE (~1.1s LATENCY)
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          {steps.map((step, idx) => (
-            <React.Fragment key={step}>
-              <div className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-100">
-                {step}
-              </div>
-              {idx < steps.length - 1 && (
-                <span className="text-sky-400 font-mono text-sm">→</span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "viola-jones") {
-    const steps = [
-      "Image Input",
-      "Viola-Jones Face Detection",
-      "Authentication",
-      "Attempt Counter (Max 3)",
-      "Access Granted / Lockout",
-    ];
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800">
-        <p className="font-mono text-xs text-sky-400 mb-4">
-          AUTHENTICATION &amp; 3-FAILURE LOCKOUT STATE FLOW
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          {steps.map((step, idx) => (
-            <React.Fragment key={step}>
-              <div className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-100">
-                {step}
-              </div>
-              {idx < steps.length - 1 && (
-                <span className="text-sky-400 font-mono text-sm">→</span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "payment-reconciliation") {
-    const pipeline = [
-      { stage: "Payment Gateway", detail: "Webhook events (e.g. ₹1,000 gross)" },
-      { stage: "Webhook Ingestion", detail: "Payload parsing & structural validation" },
-      { stage: "Kafka Producer & Topics", detail: "Partitioned high-throughput event stream" },
-      { stage: "Consumer & Avro Validation", detail: "Schema IDs, idempotency, retries & DLQ" },
-      { stage: "Apache Iceberg", detail: "Structured analytical table storage" },
-      { stage: "Trino Query Engine", detail: "Distributed SQL ledger querying" },
-      {
-        stage: "Reconciliation Engine",
-        detail: "Validates MDR & GST deductions vs. bank settlement (e.g. ₹976.40)",
-      },
-      {
-        stage: "Classification Output",
-        detail: "Matched Transactions / Exceptions / Manual Investigation",
-      },
-    ];
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800">
-        <p className="font-mono text-xs text-sky-400 mb-4">
-          END-TO-END STREAMING PAYMENT RECONCILIATION ARCHITECTURE
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {pipeline.map((item, idx) => (
-            <div
-              key={item.stage}
-              className="rounded-lg bg-slate-800/90 border border-slate-700 p-3 flex flex-col justify-between"
-            >
-              <div className="flex items-center justify-between text-[11px] font-mono text-sky-400 mb-1">
-                <span>STAGE 0{idx + 1}</span>
-                {idx < pipeline.length - 1 && <span>→</span>}
-              </div>
-              <p className="text-xs font-semibold text-white">{item.stage}</p>
-              <p className="text-[11px] text-slate-400 mt-1 leading-snug">
-                {item.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "entity-resolution") {
-    return (
-      <div className="rounded-xl bg-slate-900 p-5 border border-slate-800 space-y-4">
-        <p className="font-mono text-xs text-sky-400">
-          BEFORE &amp; AFTER: FRAGMENTED CREDIT BUREAU RECORDS → UNIFIED BORROWER PROFILE
-        </p>
-        <div className="grid md:grid-cols-11 gap-3 items-center">
-          {/* Before */}
-          <div className="md:col-span-4 space-y-2">
-            <div className="p-2.5 rounded-lg bg-slate-800 border border-amber-500/30 text-xs font-mono text-slate-200">
-              <span className="text-amber-400 block text-[10px]">BUREAU PULL A</span>
-              &quot;R. K. Sharma · 12 MG Rd, Blr&quot;
-            </div>
-            <div className="p-2.5 rounded-lg bg-slate-800 border border-amber-500/30 text-xs font-mono text-slate-200">
-              <span className="text-amber-400 block text-[10px]">BUREAU PULL B</span>
-              &quot;Rajesh Kumar Sharma · #12 M.G. Road, Bengaluru&quot;
-            </div>
-          </div>
-
-          {/* Processing Middle */}
-          <div className="md:col-span-3 flex flex-col items-center justify-center text-center p-3 rounded-lg bg-slate-950 border border-slate-800">
-            <span className="font-mono text-[11px] text-sky-400">
-              Normalisation + Blocking
-            </span>
-            <span className="text-slate-400 text-xs my-1">↓</span>
-            <span className="font-mono text-[11px] text-slate-200">
-              RapidFuzz Similarity &amp; Probabilistic Thresholds
-            </span>
-            <span className="text-slate-400 text-xs my-1">↓</span>
-            <span className="font-mono text-[10px] text-emerald-400">
-              Match / Non-Match / Review
-            </span>
-          </div>
-
-          {/* After */}
-          <div className="md:col-span-4 p-3.5 rounded-lg bg-slate-800 border border-emerald-500/40 text-xs font-mono text-slate-100 space-y-1">
-            <span className="text-emerald-400 block text-[10px]">
-              UNIFIED BORROWER PROFILE
-            </span>
-            <p className="font-semibold">Canonical ID: BOR-10492</p>
-            <p className="text-slate-300">Rajesh Kumar Sharma</p>
-            <p className="text-[11px] text-slate-400">
-              Lineage linked: Pull A + Pull B
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // multi-agent-travel
-  const agents: Record<string, string> = {
-    "Destination Agent":
-      "Recommends destinations, evaluates user preferences, and identifies attractions.",
-    "Flight Agent":
-      "Researches flight options, evaluates schedules, and compares available routes.",
-    "Hotel Agent":
-      "Identifies accommodation, compares location suitability, and checks budget fit.",
-    "Budget Agent":
-      "Tracks estimated expenditure, evaluates total costs, and flags budget conflicts.",
-    "Weather Agent":
-      "Retrieves destination weather forecasts and identifies weather-related constraints.",
-    "Visa Agent":
-      "Researches visa and entry requirements and flags documentation considerations.",
-    "Food Agent":
-      "Identifies suitable restaurants and food options matching user dietary preferences.",
-    "Activities Agent":
-      "Recommends experiences and organises sightseeing options across itinerary days.",
-    "Packing Agent":
-      "Generates packing recommendations tailored to weather and planned activities.",
-    "Safety Agent":
-      "Identifies travel precautions and destination-specific safety considerations.",
-    "Local Transport Agent":
-      "Evaluates local mobility options and transit between itinerary stops.",
-  };
-
+function DiagramShell({
+  label,
+  badge,
+  children,
+}: {
+  label: string;
+  badge: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-xl bg-slate-900 p-5 border border-slate-800 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-sky-400">
-          HUB-AND-SPOKE MULTI-AGENT ORCHESTRATION (CLICK ANY AGENT TO INSPECT)
-        </p>
-        <span className="font-mono text-[11px] text-slate-400">
-          1 Coordinator + 11 Specialist Agents
+    <div className="rounded-2xl bg-[#FAF8F6] border border-black/[0.09] overflow-hidden shadow-[0_6px_24px_rgba(18,18,18,0.04)]">
+      {/* Top Light Editorial Header Bar */}
+      <div className="px-4 py-2.5 bg-white border-b border-black/[0.07] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#E84C22]" />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#121212]">
+            {label}
+          </span>
+        </div>
+        <span className="rounded-full bg-[#E84C22]/10 border border-[#E84C22]/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#E84C22]">
+          {badge}
         </span>
       </div>
 
-      {/* Central Coordinator Banner */}
-      <div className="rounded-xl bg-sky-500/15 border border-sky-400/40 p-3.5 text-center">
-        <p className="font-mono text-xs font-bold text-sky-300">
-          CENTRAL HUB: TRAVEL COORDINATOR AGENT
-        </p>
-        <p className="text-xs text-slate-300 mt-1">
-          Shared Travel State · Parallel Task Delegation · Cross-Agent Conflict Resolution · Human-in-the-Loop Validation
-        </p>
-      </div>
-
-      {/* Interactive 11 Specialist Agents Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-        {Object.keys(agents).map((agentName) => {
-          const active = selectedAgent === agentName;
-          return (
-            <button
-              key={agentName}
-              type="button"
-              onClick={() => setSelectedAgent(agentName)}
-              className={`px-2.5 py-2 rounded-lg text-left font-mono text-[11px] border transition-all ${
-                active
-                  ? "bg-sky-500 text-slate-950 font-semibold border-sky-400"
-                  : "bg-slate-800 text-slate-200 border-slate-700 hover:border-sky-500/40"
-              }`}
-            >
-              {agentName}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Selected Agent Detail */}
-      <div className="rounded-lg bg-slate-950 border border-slate-800 p-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
-        <span>
-          <strong className="text-sky-400 font-mono">{selectedAgent}:</strong>{" "}
-          {agents[selectedAgent]}
-        </span>
-      </div>
-
-      {/* Workflow Footer */}
-      <div className="text-[11px] font-mono text-slate-400 pt-1">
-        Workflow: User Requirements → Travel Coordinator → Parallel Agent Execution → Output Validation → Itinerary Consolidation → Final Travel Plan
-      </div>
+      {/* SVG Canvas */}
+      <div className="p-3 sm:p-5 overflow-x-auto bg-[#FAF8F6]">{children}</div>
     </div>
   );
 }
+
+function ArrowDefs() {
+  return (
+    <defs>
+      <marker
+        id="arrow-vermilion"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E84C22" />
+      </marker>
+      <marker
+        id="arrow-ink"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#52525B" />
+      </marker>
+    </defs>
+  );
+}
+
+export function ArchitectureDiagram({ type }: ArchitectureDiagramProps) {
+  switch (type) {
+    case "payment-reconciliation":
+      return (
+        <DiagramShell
+          label="System Architecture · Event-Driven Reconciliation"
+          badge="KAFKA · AVRO · ICEBERG · TRINO"
+        >
+          <svg
+            viewBox="0 0 840 250"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="Payment Reconciliation Distributed Architecture Diagram"
+          >
+            <ArrowDefs />
+
+            {/* Top Row: Ingestion & Streaming */}
+            <rect x="16" y="24" width="165" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="47" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01 · INGESTION</text>
+            <text x="32" y="66" fill="#121212" fontSize="13" fontWeight="700">Gateway Webhooks</text>
+            <text x="32" y="83" fill="#52525B" fontSize="10.5">Payload parse &amp; validate</text>
+
+            <line x1="181" y1="60" x2="225" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="229" y="24" width="175" height="72" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="245" y="47" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">02 · STREAM BUS</text>
+            <text x="245" y="66" fill="#121212" fontSize="13" fontWeight="700">Apache Kafka</text>
+            <text x="245" y="83" fill="#52525B" fontSize="10.5">Partitioned topics &amp; groups</text>
+
+            <line x1="404" y1="60" x2="448" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="452" y="24" width="175" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="468" y="47" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · SCHEMA</text>
+            <text x="468" y="66" fill="#121212" fontSize="13" fontWeight="700">Apache Avro</text>
+            <text x="468" y="83" fill="#52525B" fontSize="10.5">Schema IDs &amp; evolution</text>
+
+            <line x1="627" y1="60" x2="665" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="669" y="24" width="155" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="685" y="47" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">04 · LAKEHOUSE</text>
+            <text x="685" y="66" fill="#121212" fontSize="13" fontWeight="700">Apache Iceberg</text>
+            <text x="685" y="83" fill="#52525B" fontSize="10.5">ACID analytical tables</text>
+
+            {/* Downward Arrow from Iceberg to Trino */}
+            <line x1="746" y1="96" x2="746" y2="144" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            {/* Bottom Row: DLQ, Bank Settlements & Trino Engine */}
+            <rect x="229" y="148" width="225" height="74" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" strokeDasharray="5 4" />
+            <text x="245" y="171" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">RELIABILITY &amp; FAULT ISOLATION</text>
+            <text x="245" y="190" fill="#121212" fontSize="12.5" fontWeight="700">Idempotency + Retries + DLQ</text>
+            <text x="245" y="207" fill="#52525B" fontSize="10.5">Duplicate suppression &amp; supervisor loop</text>
+
+            <line x1="316" y1="96" x2="316" y2="144" stroke="#52525B" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arrow-ink)" />
+
+            <rect x="520" y="148" width="304" height="74" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.8" />
+            <text x="536" y="171" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">05 · TRINO + SQL RECONCILIATION ENGINE</text>
+            <text x="536" y="190" fill="#121212" fontSize="13" fontWeight="700">Gateway vs. Bank Settlement Audit</text>
+            <text x="536" y="207" fill="#52525B" fontSize="10.5">MDR &amp; GST deduction modeling • Exception flags</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "fmcw-radar":
+      return (
+        <DiagramShell
+          label="Hardware Architecture · Xilinx ZCU104 FPGA Pipeline"
+          badge="HLS PIPELINE / DATAFLOW · AXI-STREAM"
+        >
+          <svg
+            viewBox="0 0 840 230"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="FPGA Range-Doppler Processing Architecture Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="26" width="155" height="76" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="30" y="48" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">INPUT</text>
+            <text x="30" y="67" fill="#121212" fontSize="13" fontWeight="700">FMCW Beat Data</text>
+            <text x="30" y="84" fill="#52525B" fontSize="10.5">AXI-Stream frames</text>
+
+            <line x1="171" y1="64" x2="215" y2="64" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="219" y="26" width="175" height="76" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="233" y="48" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">STAGE 01 · HLS IP</text>
+            <text x="233" y="67" fill="#121212" fontSize="13" fontWeight="700">1D Range FFT</text>
+            <text x="233" y="84" fill="#52525B" fontSize="10.5">Target distance bins</text>
+
+            <line x1="394" y1="64" x2="438" y2="64" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="442" y="26" width="175" height="76" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="456" y="48" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">STAGE 02 · HLS IP</text>
+            <text x="456" y="67" fill="#121212" fontSize="13" fontWeight="700">2D Doppler FFT</text>
+            <text x="456" y="84" fill="#52525B" fontSize="10.5">Relative velocity map</text>
+
+            <line x1="617" y1="64" x2="661" y2="64" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="665" y="26" width="159" height="76" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="679" y="48" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">STAGE 03 · DETECT</text>
+            <text x="679" y="67" fill="#121212" fontSize="13" fontWeight="700">CFAR Threshold</text>
+            <text x="679" y="84" fill="#52525B" fontSize="10.5">Adaptive target peaks</text>
+
+            {/* Bottom Comparison Strip */}
+            <rect x="16" y="136" width="396" height="68" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="159" fill="#52525B" fontSize="10" fontFamily="monospace" fontWeight="700">ARCHITECTURE A1 · SEQUENTIAL BASELINE</text>
+            <text x="32" y="179" fill="#121212" fontSize="12.5" fontWeight="600">5-Stage Mono-Channel Reference Latency Profile</text>
+
+            <rect x="428" y="136" width="396" height="68" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="444" y="159" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">ARCHITECTURE A2 · PIPELINE + DATAFLOW OPTIMISED</text>
+            <text x="444" y="179" fill="#121212" fontSize="12.5" fontWeight="700">~2× Faster Execution • &gt;90% Resource Efficiency (ZCU104)</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "entity-resolution":
+      return (
+        <DiagramShell
+          label="Data Pipeline · 7-Stage Borrower Identity Linkage"
+          badge="RAPIDFUZZ · POSTGRESQL · FASTAPI"
+        >
+          <svg
+            viewBox="0 0 840 220"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="Borrower Entity Resolution Workflow Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="24" width="175" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="30" y="46" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01–02 · CLEAN</text>
+            <text x="30" y="65" fill="#121212" fontSize="13" fontWeight="700">Ingest &amp; Normalise</text>
+            <text x="30" y="82" fill="#52525B" fontSize="10.5">Name, address &amp; token rules</text>
+
+            <line x1="191" y1="60" x2="233" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="237" y="24" width="175" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="251" y="46" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · INDEX</text>
+            <text x="251" y="65" fill="#121212" fontSize="13" fontWeight="700">Candidate Blocking</text>
+            <text x="251" y="82" fill="#52525B" fontSize="10.5">Avoids O(n²) all-pairs</text>
+
+            <line x1="412" y1="60" x2="454" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="458" y="24" width="175" height="72" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="472" y="46" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">04–05 · SCORE</text>
+            <text x="472" y="65" fill="#121212" fontSize="13" fontWeight="700">Fuzzy &amp; Probabilistic</text>
+            <text x="472" y="82" fill="#52525B" fontSize="10.5">RapidFuzz attribute weights</text>
+
+            <line x1="633" y1="60" x2="671" y2="60" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="675" y="24" width="149" height="72" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="689" y="46" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">06–07 · STORE</text>
+            <text x="689" y="65" fill="#121212" fontSize="13" fontWeight="700">Unified Profile</text>
+            <text x="689" y="82" fill="#52525B" fontSize="10.5">PostgreSQL + FastAPI</text>
+
+            {/* Three Classification Outcomes */}
+            <rect x="16" y="132" width="256" height="60" rx="12" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.5" />
+            <text x="32" y="156" fill="#E84C22" fontSize="11" fontFamily="monospace" fontWeight="700">MATCH (HIGH CONFIDENCE)</text>
+            <text x="32" y="174" fill="#121212" fontSize="11.5">Merged cluster with full source lineage</text>
+
+            <rect x="292" y="132" width="256" height="60" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.15" strokeWidth="1.5" />
+            <text x="308" y="156" fill="#121212" fontSize="11" fontFamily="monospace" fontWeight="700">MANUAL REVIEW QUEUE</text>
+            <text x="308" y="174" fill="#52525B" fontSize="11.5">Borderline pairs flagged for audit</text>
+
+            <rect x="568" y="132" width="256" height="60" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.15" strokeWidth="1.5" />
+            <text x="584" y="156" fill="#52525B" fontSize="11" fontFamily="monospace" fontWeight="700">NON-MATCH</text>
+            <text x="584" y="174" fill="#52525B" fontSize="11.5">Preserved as distinct borrower entities</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "multi-agent-travel":
+      return (
+        <DiagramShell
+          label="Agentic Architecture · Hub-and-Spoke LangGraph Orchestration"
+          badge="12 AGENTS · SHARED STATE · HITL"
+        >
+          <svg
+            viewBox="0 0 840 245"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="Multi-Agent Travel Planning Hub and Spoke Diagram"
+          >
+            <ArrowDefs />
+
+            {/* Left Column: Logistics & Compliance */}
+            <rect x="16" y="24" width="225" height="90" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="47" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">LOGISTICS &amp; COMPLIANCE (4)</text>
+            <text x="32" y="67" fill="#121212" fontSize="12.5" fontWeight="700">Flight • Hotel • Transport • Visa</text>
+            <text x="32" y="85" fill="#52525B" fontSize="10.5">Live tool calling &amp; Playwright checks</text>
+
+            {/* Left Column Bottom: Context & Experience */}
+            <rect x="16" y="132" width="225" height="90" rx="12" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="155" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">EXPERIENCE &amp; CONSTRAINTS (7)</text>
+            <text x="32" y="175" fill="#121212" fontSize="12.5" fontWeight="700">Budget • Weather • Safety • Food</text>
+            <text x="32" y="193" fill="#52525B" fontSize="10.5">Destination • Activities • Packing</text>
+
+            {/* Bidirectional Arrows to Central Hub */}
+            <line x1="241" y1="69" x2="295" y2="96" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+            <line x1="241" y1="177" x2="295" y2="148" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            {/* Central Hub */}
+            <rect x="299" y="54" width="250" height="136" rx="16" fill="#FFF7F5" stroke="#E84C22" strokeWidth="2" />
+            <text x="317" y="80" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">CENTRAL HUB · LANGGRAPH</text>
+            <text x="317" y="102" fill="#121212" fontSize="15" fontWeight="700">Travel Coordinator Agent</text>
+            <text x="317" y="123" fill="#52525B" fontSize="11">• Typed shared state across 11 agents</text>
+            <text x="317" y="141" fill="#52525B" fontSize="11">• Budget &amp; schedule conflict resolution</text>
+            <text x="317" y="159" fill="#52525B" fontSize="11">• MCP connectors &amp; parallel dispatch</text>
+
+            <line x1="549" y1="122" x2="599" y2="122" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            {/* Right Output: Human-in-the-loop & Final Itinerary */}
+            <rect x="603" y="54" width="221" height="136" rx="16" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.16" strokeWidth="1.5" />
+            <text x="621" y="80" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">VALIDATION &amp; OUTPUT</text>
+            <text x="621" y="102" fill="#121212" fontSize="14" fontWeight="700">Conflict-Checked Plan</text>
+            <text x="621" y="124" fill="#52525B" fontSize="11">Human-in-the-loop approval</text>
+            <text x="621" y="142" fill="#52525B" fontSize="11">Unified day-by-day schedule</text>
+            <text x="621" y="160" fill="#52525B" fontSize="11">Verified budget allocation</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "handwritten-circuit":
+      return (
+        <DiagramShell
+          label="CV + Hardware Pipeline · Sketch to Physical GPIO Verification"
+          badge="91.6%+ RECOGNITION · 97.6% HW MATCH"
+        >
+          <svg
+            viewBox="0 0 840 190"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="Handwritten Circuit Recognition and Hardware Validation Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="34" width="175" height="114" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="58" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01 · OPENCV</text>
+            <text x="32" y="79" fill="#121212" fontSize="13.5" fontWeight="700">Sketch Segmentation</text>
+            <text x="32" y="99" fill="#52525B" fontSize="11">Adaptive thresholding,</text>
+            <text x="32" y="115" fill="#52525B" fontSize="11">contours &amp; node extraction</text>
+
+            <line x1="191" y1="91" x2="233" y2="91" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="237" y="34" width="180" height="114" rx="14" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="253" y="58" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">02 · ML CLASSIFIER</text>
+            <text x="253" y="79" fill="#121212" fontSize="13.5" fontWeight="700">Symbol Recognition</text>
+            <text x="253" y="99" fill="#52525B" fontSize="11">Python ML model identifies</text>
+            <text x="253" y="115" fill="#121212" fontSize="11" fontWeight="600">&gt;91.6% accuracy</text>
+
+            <line x1="417" y1="91" x2="459" y2="91" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="463" y="34" width="175" height="114" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="479" y="58" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · SIMULATION</text>
+            <text x="479" y="79" fill="#121212" fontSize="13.5" fontWeight="700">LTSpice Netlist</text>
+            <text x="479" y="99" fill="#52525B" fontSize="11">Digital topology mapping &amp;</text>
+            <text x="479" y="115" fill="#52525B" fontSize="11">node voltage benchmarks</text>
+
+            <line x1="638" y1="91" x2="676" y2="91" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="680" y="34" width="144" height="114" rx="14" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="694" y="58" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">04 · HARDWARE</text>
+            <text x="694" y="79" fill="#121212" fontSize="13.5" fontWeight="700">Raspberry Pi</text>
+            <text x="694" y="99" fill="#52525B" fontSize="11">GPIO pin verification</text>
+            <text x="694" y="115" fill="#121212" fontSize="11" fontWeight="600">97.6% match</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "bird-migration":
+      return (
+        <DiagramShell
+          label="ML Research Pipeline · Geospatial Trajectory Modeling"
+          badge="COACONS 2025 · 0.36% LAT / 0.97% LON ERROR"
+        >
+          <svg
+            viewBox="0 0 840 185"
+            className="w-full min-w-[640px] h-auto select-none"
+            role="img"
+            aria-label="Bird Migration Prediction Pipeline Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="32" width="180" height="112" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="32" y="56" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01 · DATASET</text>
+            <text x="32" y="77" fill="#121212" fontSize="13.5" fontWeight="700">Migration &amp; RF Logs</text>
+            <text x="32" y="97" fill="#52525B" fontSize="11">Barnacle geese coordinates,</text>
+            <text x="32" y="113" fill="#52525B" fontSize="11">climate &amp; RF exposure data</text>
+
+            <line x1="196" y1="88" x2="238" y2="88" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="242" y="32" width="175" height="112" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="258" y="56" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">02 · NUMPY</text>
+            <text x="258" y="77" fill="#121212" fontSize="13.5" fontWeight="700">Feature Scaling</text>
+            <text x="258" y="97" fill="#52525B" fontSize="11">Spatial cleaning &amp;</text>
+            <text x="258" y="113" fill="#52525B" fontSize="11">trajectory normalisation</text>
+
+            <line x1="417" y1="88" x2="459" y2="88" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="463" y="32" width="180" height="112" rx="14" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="479" y="56" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · MODELS</text>
+            <text x="479" y="77" fill="#121212" fontSize="13.5" fontWeight="700">MLP &amp; Linear Reg.</text>
+            <text x="479" y="97" fill="#121212" fontSize="11" fontWeight="600">0.36% Lat • 0.97% Lon error</text>
+            <text x="479" y="113" fill="#52525B" fontSize="11">Coordinate trajectory fit</text>
+
+            <line x1="643" y1="88" x2="681" y2="88" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="685" y="32" width="139" height="112" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="699" y="56" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">04 · CARTOPY</text>
+            <text x="699" y="77" fill="#121212" fontSize="13.5" fontWeight="700">Geo Mapping</text>
+            <text x="699" y="97" fill="#52525B" fontSize="11">Predicted vs. actual</text>
+            <text x="699" y="113" fill="#52525B" fontSize="11">corridor overlays</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "esp32-gesture":
+      return (
+        <DiagramShell
+          label="Embedded Architecture · Contactless Optical Control"
+          badge="~1.1S LATENCY · ~85% ACCURACY"
+        >
+          <svg
+            viewBox="0 0 840 175"
+            className="w-full min-w-[600px] h-auto select-none"
+            role="img"
+            aria-label="ESP32 Gesture Controlled Automation Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="30" width="235" height="106" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="34" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01 · OPTICAL SENSOR</text>
+            <text x="34" y="76" fill="#121212" fontSize="14" fontWeight="700">APDS-9960 Gesture Module</text>
+            <text x="34" y="97" fill="#52525B" fontSize="11">Directional IR hand-motion sensing</text>
+
+            <line x1="251" y1="83" x2="303" y2="83" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+            <text x="262" y="72" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">I²C</text>
+
+            <rect x="307" y="30" width="235" height="106" rx="14" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="325" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">02 · MICROCONTROLLER</text>
+            <text x="325" y="76" fill="#121212" fontSize="14" fontWeight="700">ESP32 (Embedded C)</text>
+            <text x="325" y="97" fill="#52525B" fontSize="11">Threshold filtering &amp; state debounce</text>
+
+            <line x1="542" y1="83" x2="594" y2="83" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="598" y="30" width="226" height="106" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="616" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · ACTUATION</text>
+            <text x="616" y="76" fill="#121212" fontSize="14" fontWeight="700">Appliance Switching</text>
+            <text x="616" y="97" fill="#52525B" fontSize="11">~1.1s contactless relay control</text>
+          </svg>
+        </DiagramShell>
+      );
+
+    case "viola-jones":
+    default:
+      return (
+        <DiagramShell
+          label="Security Vision Pipeline · Viola-Jones + Lockout State Machine"
+          badge="25 IMAGES / ~3S · 3-STRIKE LOCKOUT"
+        >
+          <svg
+            viewBox="0 0 840 175"
+            className="w-full min-w-[600px] h-auto select-none"
+            role="img"
+            aria-label="Face Authentication and Intruder Detection Diagram"
+          >
+            <ArrowDefs />
+
+            <rect x="16" y="30" width="235" height="106" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="34" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">01 · HAAR CASCADE</text>
+            <text x="34" y="76" fill="#121212" fontSize="14" fontWeight="700">Viola-Jones Detection</text>
+            <text x="34" y="97" fill="#52525B" fontSize="11">Rapid facial region localisation</text>
+
+            <line x1="251" y1="83" x2="303" y2="83" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="307" y="30" width="235" height="106" rx="14" fill="#FFF7F5" stroke="#E84C22" strokeWidth="1.6" />
+            <text x="325" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">02 · VERIFICATION</text>
+            <text x="325" y="76" fill="#121212" fontSize="14" fontWeight="700">Identity Match Check</text>
+            <text x="325" y="97" fill="#52525B" fontSize="11">Compares against enrolled profile</text>
+
+            <line x1="542" y1="83" x2="594" y2="83" stroke="#E84C22" strokeWidth="2" markerEnd="url(#arrow-vermilion)" />
+
+            <rect x="598" y="30" width="226" height="106" rx="14" fill="#FFFFFF" stroke="#121212" strokeOpacity="0.14" strokeWidth="1.5" />
+            <text x="616" y="54" fill="#E84C22" fontSize="10" fontFamily="monospace" fontWeight="700">03 · SECURITY STATE</text>
+            <text x="616" y="76" fill="#121212" fontSize="14" fontWeight="700">3-Attempt Lockout</text>
+            <text x="616" y="97" fill="#52525B" fontSize="11">Tracks failures &amp; flags intruders</text>
+          </svg>
+        </DiagramShell>
+      );
+  }
+}
+
+export default ArchitectureDiagram;

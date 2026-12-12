@@ -94,8 +94,20 @@ export default function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-screen lg:h-screen lg:max-h-screen w-full overflow-hidden bg-[#E84C22] p-3 sm:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5"
     >
+      <style>{`
+        .hero-backdrop-name {
+          font-family: Impact, "Trebuchet MS", system-ui, sans-serif;
+          font-size: clamp(4.75rem, 20.5vw, 8.5rem);
+        }
+        @media (min-width: 1024px) {
+          .hero-backdrop-name {
+            font-size: clamp(6.5rem, 15.2vw, 18rem);
+          }
+        }
+      `}</style>
+
       {/* LEFT / CENTER HERO STAGE */}
-      <div className="relative flex-1 flex flex-col justify-between min-h-[600px] lg:min-h-0 lg:h-full px-3 pt-1 pb-3 sm:px-5 sm:pt-1.5 sm:pb-4 overflow-hidden">
+      <div className="relative flex-1 flex flex-col justify-between min-h-[86svh] sm:min-h-[88svh] lg:min-h-0 lg:h-full px-2 pt-1 pb-3 sm:px-5 sm:pt-1.5 sm:pb-4 overflow-hidden">
         {/* Top-Left Photo & Identity */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -126,9 +138,9 @@ export default function Hero() {
         {/* Center Backdrop Name ('ABHINAV') with Counter-Parallax */}
         <motion.div
           style={{ x: textX, y: textY }}
-          className="relative z-10 my-auto flex items-center justify-center select-none py-10 lg:py-0"
+          className="relative z-10 mt-6 mb-auto lg:my-auto flex items-center justify-center select-none lg:py-0"
         >
-          <span className="hidden sm:block absolute -top-4 left-1 font-mono text-xs tracking-wider text-white/65">
+          <span className="absolute -top-4 left-0.5 sm:left-1 font-mono text-[11px] sm:text-xs tracking-wider text-white/70">
             &lt;--&gt;
           </span>
 
@@ -136,24 +148,20 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="font-black uppercase text-white tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
-            style={{
-              fontFamily: "Impact, 'Trebuchet MS', system-ui, sans-serif",
-              fontSize: "clamp(6.5rem, 15.2vw, 18rem)",
-            }}
+            className="hero-backdrop-name font-black uppercase text-white tracking-[0.04em] sm:tracking-[0.05em] leading-[0.85] text-center whitespace-nowrap"
           >
             ABHINAV
           </motion.h1>
 
-          <span className="hidden sm:block absolute -bottom-5 right-2 font-mono text-xs tracking-wider text-white/65">
+          <span className="absolute -bottom-5 right-0.5 sm:right-2 font-mono text-[11px] sm:text-xs tracking-wider text-white/70">
             &lt;--&gt;
           </span>
         </motion.div>
 
-        {/* 3D Cursor-Interactive Illustrated Portrait */}
+        {/* 3D Cursor-Interactive Illustrated Portrait with Smooth Bottom Dissolve */}
         <div
           style={{ perspective: 1000 }}
-          className="pointer-events-none absolute inset-x-0 -bottom-3 z-20 flex justify-center"
+          className="pointer-events-none absolute inset-x-0 bottom-0 lg:-bottom-3 z-20 flex justify-center"
         >
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -166,17 +174,24 @@ export default function Hero() {
               rotateY: portraitRotateY,
               transformStyle: "preserve-3d",
             }}
-            className="will-change-transform"
+            className="relative will-change-transform flex justify-center"
           >
             {!charFailed ? (
-              <img
-                src={CHARACTER_PATHS[charIdx]}
-                alt="Abhinav P Ajith Illustrated Portrait"
-                loading="eager"
-                decoding="async"
-                onError={handleCharError}
-                className="animate-hero-float h-[380px] sm:h-[490px] lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.38)]"
-              />
+              <>
+                <img
+                  src={CHARACTER_PATHS[charIdx]}
+                  alt="Abhinav P Ajith Illustrated Portrait"
+                  loading="eager"
+                  decoding="async"
+                  onError={handleCharError}
+                  className="animate-hero-float h-[63svh] min-h-[420px] max-h-[540px] sm:h-[560px] sm:max-h-none lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.36)]"
+                />
+                {/* Soft vermilion gradient fade along the jacket base to eliminate hard cutout edges */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-24 sm:h-28 lg:h-16 bg-gradient-to-t from-[#E84C22] via-[#E84C22]/80 to-transparent"
+                />
+              </>
             ) : (
               <div className="mb-28 w-[260px] sm:w-[320px] rounded-2xl bg-[#121212]/90 border border-white/25 p-5 text-center shadow-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-white/60 mb-1">
@@ -198,7 +213,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.15 }}
-          className="relative z-30 mt-44 sm:mt-52 lg:mt-0 max-w-lg space-y-3"
+          className="relative z-30 mt-auto max-w-lg space-y-3"
         >
           <div className="flex items-center gap-2.5">
             <span className="h-[1.5px] w-6 bg-white/90" />
@@ -210,10 +225,12 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#121212] shadow-lg transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white pl-5 pr-1.5 py-1.5 text-xs sm:text-sm font-semibold text-[#121212] shadow-lg transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               <span>Explore my work</span>
-              <ArrowRight className="h-4 w-4 text-[#E84C22] transition-transform group-hover:translate-x-0.5" />
+              <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#E84C22] text-white transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              </span>
             </a>
 
             <a
@@ -293,7 +310,7 @@ export default function Hero() {
         </nav>
 
         {/* 2. MIDDLE INTRO & DOMAIN PILLS */}
-        <div className="my-auto py-2 space-y-3.5">
+        <div className="my-auto py-3 lg:py-2 space-y-3.5">
           <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E84C22]">
               {HERO_DATA.headline}
@@ -335,7 +352,7 @@ export default function Hero() {
                 Abhinav P Ajith
               </h3>
               <p className="text-[11px] xl:text-xs text-[#52525B] mt-0.5 leading-snug">
-                • Engineering • Data Analytics • Product &amp; Business Analysis
+                - Engineering • Data Analytics • Product &amp; Business Analysis
               </p>
             </div>
 

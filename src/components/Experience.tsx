@@ -69,7 +69,7 @@ export default function Experience() {
                 }}
                 className="rounded-[28px] bg-white border border-black/[0.09] shadow-[0_16px_44px_rgba(18,18,18,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
               >
-                {/* LEFT HALF: Clean Pure White Editorial Stage */}
+                {/* LEFT HALF: Pure White Editorial Stage */}
                 <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
                   {/* Top Index & Period Row */}
                   <div className="flex items-center justify-between gap-4 font-mono text-xs text-[#52525B]">
@@ -80,22 +80,22 @@ export default function Experience() {
                   </div>
 
                   {/* Middle Company Title, Role, Summary & Pills */}
-                  <div className="my-7 sm:my-9 space-y-5">
+                  <div className="my-6 sm:my-8 space-y-4">
                     <div>
-                      <h3 className="text-3xl sm:text-4xl xl:text-[42px] font-bold tracking-tight text-[#121212] leading-[1.1]">
+                      <h3 className="text-2xl sm:text-3xl xl:text-[36px] font-bold tracking-tight text-[#121212] leading-[1.14]">
                         {exp.organisation}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#52525B] mt-2">
+                      <p className="text-xs sm:text-sm font-medium text-[#52525B] mt-1.5">
                         {exp.role}
                         {exp.location ? ` • ${exp.location}` : ""}
                       </p>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] leading-[1.68] text-[#121212]/80 max-w-lg">
+                    <p className="text-xs sm:text-[14px] leading-[1.68] text-[#121212]/80">
                       {exp.summary}
                     </p>
 
-                    {/* Domain & Skill Pills */}
+                    {/* Tools & Technical Exposure Pills */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       {exp.technicalExposure.map((skill) => (
                         <span
@@ -141,9 +141,9 @@ export default function Experience() {
                   </div>
                 </div>
 
-                {/* RIGHT HALF: Electric Vermilion Stage + Floating Validation Card */}
+                {/* RIGHT HALF: Electric Vermilion Stage + Floating Validation Window */}
                 <div className="lg:col-span-6 relative bg-[#E84C22] p-6 sm:p-8 lg:p-10 flex items-center justify-center overflow-hidden">
-                  {/* Subtle Tactile Dot Texture on Vermilion Stage */}
+                  {/* Subtle Tactile Dot Texture */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 opacity-20"
@@ -154,7 +154,7 @@ export default function Experience() {
                     }}
                   />
 
-                  {/* Subtle Right-Edge Index Dots (Echoing Reference Design) */}
+                  {/* Right-Edge Index Dots */}
                   <div
                     aria-hidden="true"
                     className="hidden sm:flex flex-col gap-1.5 absolute right-4 top-1/2 -translate-y-1/2 z-20"
@@ -171,7 +171,7 @@ export default function Experience() {
                     ))}
                   </div>
 
-                  {/* Floating Crisp White Execution & Responsibilities Window */}
+                  {/* Floating Crisp White Execution Window */}
                   <div className="relative z-10 w-full max-w-md rounded-[22px] bg-[#FAF8F6] text-[#121212] border border-black/10 shadow-[0_24px_48px_rgba(18,18,18,0.26)] overflow-hidden">
                     {/* Window Top Bar */}
                     <div className="px-4 py-3 bg-white border-b border-black/[0.07] flex items-center justify-between gap-2">
@@ -219,7 +219,6 @@ export default function Experience() {
                         </AnimatePresence>
                       </ul>
 
-                      {/* Optional Impact Note (Appears when filled in portfolioData.ts) */}
                       {isExpanded && exp.impactNote && (
                         <div className="mt-3 rounded-xl bg-white border border-[#E84C22]/25 p-3">
                           <span className="block font-mono text-[10px] uppercase tracking-wider text-[#E84C22] font-semibold mb-1">
@@ -231,7 +230,6 @@ export default function Experience() {
                         </div>
                       )}
 
-                      {/* Expand Prompt Footer Inside Window */}
                       {remainingCount > 0 && (
                         <button
                           type="button"

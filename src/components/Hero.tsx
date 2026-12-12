@@ -135,10 +135,10 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Center Backdrop Name ('ABHINAV') with Counter-Parallax */}
+        {/* Center Backdrop Name ('ABHINAV') positioned so portrait overlaps in front of it on mobile */}
         <motion.div
           style={{ x: textX, y: textY }}
-          className="relative z-10 mt-6 mb-auto lg:my-auto flex items-center justify-center select-none lg:py-0"
+          className="relative z-10 mt-12 sm:mt-14 mb-auto lg:my-auto flex items-center justify-center select-none lg:py-0"
         >
           <span className="absolute -top-4 left-0.5 sm:left-1 font-mono text-[11px] sm:text-xs tracking-wider text-white/70">
             &lt;--&gt;
@@ -158,7 +158,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        {/* 3D Cursor-Interactive Illustrated Portrait with Smooth Bottom Dissolve */}
+        {/* 3D Cursor-Interactive Illustrated Portrait (Rises up in front of ABHINAV) */}
         <div
           style={{ perspective: 1000 }}
           className="pointer-events-none absolute inset-x-0 bottom-0 lg:-bottom-3 z-20 flex justify-center"
@@ -184,9 +184,9 @@ export default function Hero() {
                   loading="eager"
                   decoding="async"
                   onError={handleCharError}
-                  className="animate-hero-float h-[63svh] min-h-[420px] max-h-[540px] sm:h-[560px] sm:max-h-none lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.36)]"
+                  className="animate-hero-float h-[77svh] min-h-[510px] sm:h-[620px] lg:h-[90vh] xl:h-[93vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_40px_rgba(0,0,0,0.36)]"
                 />
-                {/* Soft vermilion gradient fade along the jacket base to eliminate hard cutout edges */}
+                {/* Soft vermilion gradient fade along the jacket base */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-24 sm:h-28 lg:h-16 bg-gradient-to-t from-[#E84C22] via-[#E84C22]/80 to-transparent"

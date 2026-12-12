@@ -179,7 +179,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E84C22]/[0.14] hover:bg-[#E84C22]/[0.20] active:scale-95 backdrop-blur-md backdrop-saturate-150 border border-[#E84C22]/30 text-[#E84C22] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),inset_0_-1px_2px_rgba(232,76,34,0.14),0_4px_14px_rgba(232,76,34,0.14)] transition-all duration-200 cursor-pointer"
+            className="lg:hidden relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E84C22]/[0.16] hover:bg-[#E84C22]/[0.24] active:scale-95 backdrop-blur-md backdrop-saturate-150 border border-[#E84C22]/30 text-[#E84C22] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),inset_0_-1px_2px_rgba(232,76,34,0.14),0_4px_14px_rgba(232,76,34,0.14)] transition-all duration-200 cursor-pointer"
           >
             <span
               aria-hidden="true"
@@ -193,7 +193,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Frosted Dropdown Menu */}
+        {/* Mobile Frosted Dropdown Menu (Full height clearance so Resume button is never cut off) */}
         <div
           className={`lg:hidden transition-all duration-300 ease-out ${
             mobileMenuOpen

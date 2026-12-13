@@ -1036,12 +1036,3 @@ export const CURRENTLY_EXPLORING = [
   "Linux-based automation and testing",
   "Embedded systems and FPGA optimisation",
 ];
-
-export const OPEN_ROLES = [
-  "AI/ML opportunities",
-  "Embedded Systems opportunities",
-  "Software Engineering roles",
-  "Data Engineering opportunities",
-  "System Testing and Automation roles",
-  "Research collaborations",
-];

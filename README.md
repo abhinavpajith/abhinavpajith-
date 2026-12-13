@@ -60,9 +60,10 @@ Place your PDF resume at:
 `public/resume.pdf`
 
 The Download Resume link uses this file when available.
+Note: Use lowercases as the name of your resume, for better/smooth function.
 
 ## Connect
 
 - **GitHub:** [abhinavpajith](https://github.com/abhinavpajith)
 - **LinkedIn:** [Abhinav P Ajith](https://www.linkedin.com/in/abhinav-p-ajith-945042289)
-- **Email:** [abhinavachus@gmail.com](mailto:abhinavachus@gmail.com)
+- **Email:** [ab*******@gmail.com](mailto:abhinavachus@gmail.com)

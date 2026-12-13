@@ -100,9 +100,12 @@ export interface SkillCategory {
 }
 
 export interface LeadershipItem {
+  number: string;
   title: string;
   role: string;
+  category: "Community & Relief" | "Campus Leadership";
   organisation?: string;
+  summary?: string;
   highlights: string[];
 }
 
@@ -534,7 +537,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Generative AI | Agentic AI | Multi-Agent Systems",
     categories: ["Agentic AI", "AI / ML", "Software / Data Engineering"],
     shortDescription:
-      "Hub-and-spoke multi-agent orchestration platform where a central Travel Coordinator aligns 11 specialised domain agents—covering flights, hotels, budgets, visas, weather, safety, and local transport—into a single conflict-checked itinerary.",
+      "Hub-and-spoke multi-agent orchestration platform where a central Travel Coordinator aligns 11 specialised domain agents covering flights, hotels, budgets, visas, weather, safety, and local transport into a single conflict-checked itinerary.",
     technologies: [
       "Python",
       "LangGraph",
@@ -561,7 +564,7 @@ export const PROJECTS: ProjectItem[] = [
       proposedSolution:
         "Architect a hub-and-spoke LangGraph system where a central Travel Coordinator decomposes user requirements, dispatches parallel tasks to 11 domain agents, validates cross-agent constraints, and incorporates human-in-the-loop review.",
       technicalArchitecture: [
-        "Central Hub — Travel Coordinator Agent: Parses user intent, maintains shared travel state, assigns tasks, resolves cross-agent conflicts, and compiles the final itinerary.",
+        "Central Hub - Travel Coordinator Agent: Parses user intent, maintains shared travel state, assigns tasks, resolves cross-agent conflicts, and compiles the final itinerary.",
         "Logistics & Compliance Agents: Flight Agent, Hotel Agent, Local Transport Agent, and Visa Agent.",
         "Context & Experience Agents: Destination Agent, Weather Agent, Activities Agent, Food Agent, Packing Agent, Safety Agent, and Budget Agent.",
         "Execution Layer: LangGraph shared state, tool calling, MCP integrations, Playwright browser automation, and human-in-the-loop validation.",
@@ -876,7 +879,7 @@ export const PUBLICATIONS: PublicationItem[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Programming",
-    subtitle: "Core languages used across firmware, hardware description, and data pipelines",
+    subtitle: "Languages that I have worked with in software, hardware, and data projects.",
     skills: [
       { name: "C" },
       { name: "Python" },
@@ -897,7 +900,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Computer Vision" },
       { name: "Generative AI" },
       { name: "RAG Concepts", tag: "Explored" },
-      { name: "Agentic AI Workflows", tag: "Active" },
+      { name: "Agentic AI Workflows", tag: "Actively Explored" },
     ],
   },
   {
@@ -920,63 +923,101 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Data Engineering and Distributed Systems",
     subtitle: "Event streaming, analytical storage, and reconciliation pipelines",
     skills: [
-      { name: "Apache Kafka" },
-      { name: "Apache Avro" },
-      { name: "Apache Iceberg" },
+      { name: "Apache Kafka", tag: "Project Exposure" },
+      { name: "Apache Avro", tag: "Project Exposure" },
+      { name: "Apache Iceberg", tag: "Project Exposure" },
       { name: "Trino" },
       { name: "Webhooks" },
       { name: "REST APIs" },
       { name: "Distributed Processing" },
       { name: "Data Reconciliation" },
-      { name: "Event-Driven Architecture" },
+      { name: "Event-Driven Architecture", tag: "Concepts Explored" },
     ],
   },
   {
     title: "Tools and Development Environment",
     subtitle: "Daily operating environments, version control, and system validation",
     skills: [
-      { name: "Linux", tag: "Currently Used" },
+      { name: "Linux", tag: "Used" },
       { name: "Git" },
       { name: "GitHub" },
       { name: "VS Code" },
       { name: "Docker" },
-      { name: "System Testing", tag: "Currently Used" },
+      { name: "System Testing", tag: "Used" },
+      { name: "Functional Validation" },
       { name: "Debugging" },
-      { name: "Log Analysis", tag: "Currently Used" },
-      { name: "Automation", tag: "Currently Used" },
+      { name: "Test Documentation" },
+      { name: "Log Analysis", tag: "Used" },
+      { name: "Automation", tag: "Used" },
     ],
   },
 ];
 
 export const LEADERSHIP_ROLES: LeadershipItem[] = [
   {
-    title: "Dastaan — National-Level Multifest",
+    number: "01",
+    role: "Youth Convenor",
+    title: "Kerala Flood Relief – Hyderabad Operations",
+    category: "Community & Relief",
+    summary:
+      "Coordinated youth volunteers and relief contributions from Hyderabad to support flood-affected communities in Kerala.",
+    highlights: [
+      "Coordinated with associations and teams in Hyderabad and Kerala.",
+      "Mobilised contributions of food kits, health kits and essential supplies.",
+      "Organised collection and sorting of relief materials at the warehouse.",
+      "Coordinated loading and dispatch of supplies through trucks to Kerala.",
+    ],
+  },
+  {
+    number: "02",
+    role: "Youth Volunteer",
+    title: "COVID-19 Relief & Community Support",
+    category: "Community & Relief",
+    summary:
+      "Worked with the Telangana Association for Youth Seva as part of youth-led COVID-19 relief initiatives.",
+    highlights: [
+      "Supported the arrangement and distribution of oxygen cylinders, food kits and health supplies.",
+      "Assisted with patient support, medical check-up arrangements and essential services.",
+      "Coordinated travel support for migrant workers returning to their respective states.",
+      "Worked alongside association members and coordinated with IAS officers and Telangana government ministers.",
+    ],
+  },
+  {
+    number: "03",
     role: "Fest Chairperson",
+    title: "Dastaan – National-Level Multifest",
+    category: "Campus Leadership",
     organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [
-      "Event leadership and cross-team coordination",
-      "End-to-end planning and operational execution",
-      "Sponsorship outreach and client engagement",
-      "Budget coordination and resource allocation",
-      "Stakeholder communication across student and institutional teams",
+      "Led event planning and end-to-end operational execution.",
+      "Led a team of 50 members and a total footfall of 5,000 participants.",
+      "Coordinated multiple student teams and institutional stakeholders.",
+      "Managed sponsorship outreach, client engagement and budget coordination.",
+      "Oversaw resource allocation and event execution.",
     ],
   },
   {
-    title: "Aarohan — Annual School Science Fest",
+    number: "04",
     role: "Overall Coordinator",
+    title: "Aarohan – Annual School Science Fest",
+    category: "Campus Leadership",
+    organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [
-      "Event management and scheduling",
-      "Student team leadership and task delegation",
-      "Inter-team coordination and live execution",
+      "Managed event scheduling and operational planning.",
+      "Led student teams and delegated responsibilities.",
+      "Coordinated inter-team activities and on-ground execution.",
     ],
   },
   {
-    title: "Prakalp — National Science Exhibition",
+    number: "05",
     role: "Overall Coordinator",
+    title: "Prakalp – National Science Exhibition",
+    category: "Campus Leadership",
+    organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [
-      "Exhibition planning and logistical coordination",
-      "On-ground event execution",
-      "Collaboration with participating teams and exhibitors",
+      "Coordinated exhibition planning and logistics.",
+      "Managed on-ground event execution.",
+      "Collaborated with participating teams and exhibitors.",
     ],
   },
 ];

@@ -30,6 +30,14 @@ const CATEGORIES: ProjectCategory[] = [
   "Research",
 ];
 
+function getStatusBadgeClasses(status: string): string {
+  const normalized = status.toLowerCase();
+  if (normalized.includes("ongoing") || normalized.includes("progress")) {
+    return "bg-amber-50 text-amber-800 border-amber-200";
+  }
+  return "bg-emerald-50 text-emerald-700 border-emerald-200";
+}
+
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All Projects");
@@ -156,12 +164,9 @@ export default function Projects() {
                       </span>
                     )}
                     <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold border ${
-                        project.status.toLowerCase().includes("ongoing") ||
-                        project.status.toLowerCase().includes("progress")
-                          ? "bg-amber-50 text-amber-800 border-amber-200"
-                          : "bg-[#FAF8F6] text-[#121212] border-black/10"
-                      }`}
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold border ${getStatusBadgeClasses(
+                        project.status
+                      )}`}
                     >
                       {project.status}
                     </span>
@@ -276,7 +281,11 @@ export default function Projects() {
                     <span className="text-[#52525B]">
                       • {activeProject.period}
                     </span>
-                    <span className="rounded-full bg-[#FAF8F6] border border-black/10 px-2.5 py-0.5 text-[#121212] font-semibold">
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-semibold ${getStatusBadgeClasses(
+                        activeProject.status
+                      )}`}
+                    >
                       {activeProject.status}
                     </span>
                     {activeProject.publication && (

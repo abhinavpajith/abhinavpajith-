@@ -7,16 +7,17 @@ export default function Skills() {
       id="skills"
       className="py-20 lg:py-28 bg-white text-slate-900 border-b border-slate-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 mb-2">
+      <div className="space-y-4 max-w-3xl mb-10 sm:mb-12">
+        <div className="inline-flex items-center gap-3">
+          <span className="h-[2px] w-7 bg-[#E84C22]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#E84C22]">
             05 · Technical Skills
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#121212] leading-[1.18]">
             Tools I work with.
           </h2>
-          <p className="text-slate-600 mt-3 text-base">
-            Organised by technical domain across hardware description, embedded prototyping, machine learning, distributed data pipelines, and Linux testing environments.
+          <p className="text-[#52525B] text-sm sm:text-[15.5px] leading-[1.72]">
+            A mix of tools and technologies I&apos;ve worked with across different projects and experiences.
           </p>
         </div>
 

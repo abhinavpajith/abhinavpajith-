@@ -40,7 +40,7 @@ export default function Research() {
               where the evidence takes you.
             </p>
             <p>
-              That&apos;s what got me into research — exploring ideas, working
+              That&apos;s what got me into research exploring ideas, working
               through the details, and eventually turning two of those
               explorations into published conference papers.
             </p>

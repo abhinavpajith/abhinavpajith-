@@ -1,91 +1,188 @@
+"use client";
+
 import React from "react";
-import { Compass } from "lucide-react";
-import { LEADERSHIP_ROLES, CURRENTLY_EXPLORING } from "@/data/portfolioData";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Building2,
+  CheckCircle2,
+  HeartHandshake,
+  Trophy,
+} from "lucide-react";
+import { LEADERSHIP_ROLES } from "@/data/portfolioData";
 
 export default function Leadership() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reliefRoles = LEADERSHIP_ROLES.filter(
+    (item) => item.category === "Community & Relief"
+  );
+  const campusRoles = LEADERSHIP_ROLES.filter(
+    (item) => item.category === "Campus Leadership"
+  );
+
   return (
     <section
       id="leadership"
-      className="py-20 lg:py-28 bg-slate-50 text-slate-900 border-b border-slate-200"
+      className="py-16 sm:py-20 lg:py-24 bg-white text-[#121212] border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Leadership & Extracurricular Experience */}
-        <div>
-          <div className="max-w-2xl mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 mb-2">
-              06 · Leadership &amp; Extracurriculars
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Engineering isn&apos;t the only thing I build.
-            </h2>
-            <p className="text-slate-600 mt-3 text-base">
-              Leading student festivals and national science exhibitions strengthened how I coordinate teams, manage budgets, and communicate across stakeholders.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* SECTION HEADER — Matches About, Experience, Projects & Research */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-5 max-w-3xl mb-10 sm:mb-12"
+        >
+          <div className="inline-flex items-center gap-3">
+            <span className="h-[2px] w-7 bg-[#E84C22]" />
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-[#E84C22]">
+              06 · People, Leadership &amp; Community
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {LEADERSHIP_ROLES.map((item) => (
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#121212] leading-[1.18]">
+            Different causes. Different teams. One thing in common, showing up.
+          </h2>
+
+          <p className="text-[#52525B] text-sm sm:text-[15.5px] leading-[1.72] pt-1">
+            Some experiences put me in charge of an event, others put me
+            alongside people working towards something much bigger. From bringing
+            festivals together to helping coordinate relief efforts, I&apos;ve
+            learned that getting things done is always about people.
+          </p>
+        </motion.div>
+
+        {/* TIER 1: COMMUNITY & RELIEF INITIATIVES (2-Column Editorial Cards) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7 mb-6 lg:mb-7">
+          {reliefRoles.map((item, index) => (
+            <motion.article
+              key={item.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: shouldReduceMotion ? 0 : index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group relative rounded-[24px] bg-[#FAF8F6] border border-black/[0.09] hover:border-[#E84C22]/40 shadow-[0_10px_30px_rgba(18,18,18,0.04)] hover:shadow-[0_16px_40px_rgba(232,76,34,0.08)] transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between overflow-hidden"
+            >
+              {/* Top Signature Vermilion Accent Bar */}
               <div
-                key={item.title}
-                className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block font-mono text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-md mb-3">
-                    {item.role}
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#E84C22] via-[#E84C22] to-[#E84C22]/30"
+              />
+
+              <div className="space-y-4">
+                {/* Index, Role & Liquid-Glass Community Tag */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-9 items-center justify-center rounded-lg bg-white border border-black/[0.09] font-mono text-xs font-bold text-[#E84C22]">
+                      {item.number}
+                    </span>
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#E84C22]">
+                      {item.role}
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E84C22]/[0.1] backdrop-blur-md border border-[#E84C22]/25 px-3 py-0.5 font-mono text-[10.5px] font-semibold text-[#E84C22]">
+                    <HeartHandshake className="h-3 w-3" />
+                    {item.category}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-900">
+                </div>
+
+                {/* Title & Intro Summary */}
+                <div className="space-y-2">
+                  <h3 className="text-xl sm:text-[22px] font-bold tracking-tight text-[#121212] leading-snug group-hover:text-[#E84C22] transition-colors">
                     {item.title}
                   </h3>
-                  {item.organisation && (
-                    <p className="text-xs text-slate-500 mt-1">
-                      {item.organisation}
+                  {item.summary && (
+                    <p className="text-xs sm:text-sm leading-[1.68] text-[#52525B]">
+                      {item.summary}
                     </p>
                   )}
+                </div>
 
-                  <ul className="mt-4 pt-4 border-t border-slate-100 space-y-2">
-                    {item.highlights.map((h, i) => (
+                {/* Contributions List */}
+                <div className="rounded-2xl bg-white border border-black/[0.07] p-4 space-y-2.5">
+                  <ul className="space-y-2">
+                    {item.highlights.map((point) => (
                       <li
-                        key={i}
-                        className="text-sm text-slate-700 flex items-start gap-2"
+                        key={point}
+                        className="flex items-start gap-2.5 text-xs sm:text-[13.5px] leading-snug text-[#121212]/85"
                       >
-                        <span className="text-sky-600 font-bold">•</span>
-                        <span>{h}</span>
+                        <CheckCircle2 className="h-4 w-4 text-[#E84C22] shrink-0 mt-0.5" />
+                        <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-            ))}
-          </div>
+            </motion.article>
+          ))}
         </div>
 
-        {/* Currently Exploring (Understated Personal Learning Block) */}
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1.5">
-                <Compass className="w-4 h-4" />
-                <span>Continuous Learning · Personal Exploration</span>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900">
-                What I&apos;m exploring next.
-              </h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Active areas of self-directed study and experimentation alongside my coursework and internship responsibilities.
-              </p>
-            </div>
+        {/* TIER 2: CAMPUS FEST & EXHIBITION LEADERSHIP (3-Column Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          {campusRoles.map((item, index) => (
+            <motion.article
+              key={item.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: shouldReduceMotion ? 0 : index * 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group rounded-[24px] bg-white border border-black/[0.09] hover:border-[#E84C22]/40 shadow-[0_10px_30px_rgba(18,18,18,0.04)] hover:shadow-[0_16px_40px_rgba(232,76,34,0.08)] transition-all duration-300 p-6 flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                {/* Top Index & Role Badge */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-8 w-9 items-center justify-center rounded-lg bg-[#FAF8F6] border border-black/[0.09] font-mono text-xs font-bold text-[#E84C22]">
+                      {item.number}
+                    </span>
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#E84C22]">
+                      {item.role}
+                    </span>
+                  </div>
 
-            <div className="flex flex-wrap gap-2 max-w-xl">
-              {CURRENTLY_EXPLORING.map((topic) => (
-                <span
-                  key={topic}
-                  className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800"
-                >
-                  {topic}
-                </span>
-              ))}
-            </div>
-          </div>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8F6] border border-black/[0.08] text-[#E84C22]">
+                    <Trophy className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+
+                {/* Event Title & Institution */}
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#121212] leading-snug group-hover:text-[#E84C22] transition-colors">
+                    {item.title}
+                  </h3>
+                  {item.organisation && (
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[#52525B]">
+                      <Building2 className="h-3.5 w-3.5 text-[#E84C22] shrink-0" />
+                      <span>{item.organisation}</span>
+                    </p>
+                  )}
+                </div>
+
+                {/* Highlights */}
+                <ul className="pt-2 border-t border-black/[0.07] space-y-2">
+                  {item.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-xs sm:text-[13px] leading-snug text-[#121212]/85"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#E84C22] shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

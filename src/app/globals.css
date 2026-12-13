@@ -104,8 +104,8 @@ main > section:not(#home) [class*="hover:border-sky-"]:hover {
   border-color: #e84c22 !important;
 }
 
-/* Electric Vermilion Footer Matching Header */
+/* Soft Warm-Tinted Footer with Electric Vermilion Accents */
 footer {
-  background-color: #e84c22 !important;
-  color: #ffffff !important;
+  background-color: #fff6f2 !important;
+  color: #121212 !important;
 }

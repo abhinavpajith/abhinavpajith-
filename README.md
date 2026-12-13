@@ -1,4 +1,4 @@
-# Abhinav P Ajith — Personal Portfolio
+# Abhinav P Ajith | Personal Portfolio
 
 A personal portfolio showcasing my professional experience, engineering projects, research publications, technical skills and leadership experiences.
 
@@ -60,6 +60,7 @@ Place your PDF resume at:
 `public/resume.pdf`
 
 The Download Resume link uses this file when available.
+
 Note: Use lowercases as the name of your resume, for better/smooth function.
 
 ## Connect

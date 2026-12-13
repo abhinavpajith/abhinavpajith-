@@ -19,21 +19,18 @@ export default function Footer() {
   return (
     <footer className="bg-[#E84C22] text-white border-t border-black/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        {/* LEFT SIDE: Retained Identity, Subtitle & Monospace Tagline */}
         <div className="space-y-1.5">
           <h3 className="text-base sm:text-lg font-bold tracking-tight text-white">
             Abhinav P Ajith
           </h3>
           <p className="text-xs sm:text-sm text-white/90">
-            Electronics &amp; Communication Engineering · AI/ML · Embedded &amp;
-            Distributed Systems
+            B-Tech Graduate · AI/ML · Embedded &amp; · Distributed Systems
           </p>
           <p className="font-mono text-xs sm:text-[13px] text-white/95 pt-1">
             Built with curiosity, tested with persistence.
           </p>
         </div>
 
-        {/* RIGHT SIDE: Retained Social Icons & Back to Top Button */}
         <div className="flex items-center gap-5">
           <div className="flex items-center gap-4 text-white/85">
             <a

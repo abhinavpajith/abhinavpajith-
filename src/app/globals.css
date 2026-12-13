@@ -41,8 +41,7 @@
 }
 
 /* Uniform Electric Vermilion & White Theme for All Sections Below Hero */
-main > section:not(#home),
-footer {
+main > section:not(#home) {
   background-color: #ffffff !important;
   color: #121212 !important;
 }
@@ -62,27 +61,22 @@ main > section:not(#home) [class*="bg-white/5"] {
 
 main > section:not(#home) [class*="text-white"]:not([class*="bg-sky"]):not([class*="bg-[#E84C22]"]):not([class*="bg-[#121212]"]),
 main > section:not(#home) [class*="text-slate-100"],
-main > section:not(#home) [class*="text-slate-200"],
-footer [class*="text-white"],
-footer [class*="text-slate-200"] {
+main > section:not(#home) [class*="text-slate-200"] {
   color: #121212 !important;
 }
 
 main > section:not(#home) [class*="text-slate-300"],
-main > section:not(#home) [class*="text-slate-400"],
-footer [class*="text-slate-400"] {
+main > section:not(#home) [class*="text-slate-400"] {
   color: #52525b !important;
 }
 
-main > section:not(#home) [class*="border-slate-"],
-footer [class*="border-slate-"] {
+main > section:not(#home) [class*="border-slate-"] {
   border-color: #e5e0da !important;
 }
 
 main > section:not(#home) [class*="text-sky-"],
 main > section:not(#home) [class*="text-cyan-"],
-main > section:not(#home) [class*="text-electric"],
-footer [class*="text-sky-"] {
+main > section:not(#home) [class*="text-electric"] {
   color: #e84c22 !important;
 }
 
@@ -102,11 +96,16 @@ main > section:not(#home) .bg-cyan-500 {
   color: #ffffff !important;
 }
 
-main > section:not(#home) [class*="hover:text-sky-"]:hover,
-footer [class*="hover:text-sky-"]:hover {
+main > section:not(#home) [class*="hover:text-sky-"]:hover {
   color: #e84c22 !important;
 }
 
 main > section:not(#home) [class*="hover:border-sky-"]:hover {
   border-color: #e84c22 !important;
+}
+
+/* Electric Vermilion Footer Matching Header */
+footer {
+  background-color: #e84c22 !important;
+  color: #ffffff !important;
 }

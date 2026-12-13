@@ -112,7 +112,7 @@ export const PORTFOLIO_CONFIG = {
   name: "Abhinav P Ajith",
   shortMonogram: "",
   headlineRole:
-    "Electronics & Communication Engineer | AI/ML | Embedded Systems | Software & Automation | Data Systems",
+    "Engineer | AI/ML | Embedded Systems | Software & Automation | Data Systems",
   education: {
     degree: "Bachelor of Technology in Electronics and Communication Engineering",
     institution: "Amrita Vishwa Vidyapeetham, Bengaluru",

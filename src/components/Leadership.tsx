@@ -4,9 +4,9 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Building2,
+  Calendar,
   CheckCircle2,
   HeartHandshake,
-  Trophy,
 } from "lucide-react";
 import { LEADERSHIP_ROLES } from "@/data/portfolioData";
 
@@ -26,7 +26,7 @@ export default function Leadership() {
       className="py-16 sm:py-20 lg:py-24 bg-white text-[#121212] border-b border-black/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* SECTION HEADER — Matches About, Experience, Projects & Research */}
+        {/* SECTION HEADER */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ export default function Leadership() {
           </p>
         </motion.div>
 
-        {/* TIER 1: COMMUNITY & RELIEF INITIATIVES (2-Column Editorial Cards) */}
+        {/* TIER 1: COMMUNITY & RELIEF INITIATIVES */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7 mb-6 lg:mb-7">
           {reliefRoles.map((item, index) => (
             <motion.article
@@ -75,7 +75,7 @@ export default function Leadership() {
               />
 
               <div className="space-y-4">
-                {/* Index, Role & Liquid-Glass Community Tag */}
+                {/* Top Row: Index + Role (Left) & Category + Year Pill (Right) */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex h-8 w-9 items-center justify-center rounded-lg bg-white border border-black/[0.09] font-mono text-xs font-bold text-[#E84C22]">
@@ -86,10 +86,17 @@ export default function Leadership() {
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E84C22]/[0.1] backdrop-blur-md border border-[#E84C22]/25 px-3 py-0.5 font-mono text-[10.5px] font-semibold text-[#E84C22]">
-                    <HeartHandshake className="h-3 w-3" />
-                    {item.category}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E84C22]/[0.1] backdrop-blur-md border border-[#E84C22]/25 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#E84C22]">
+                      <HeartHandshake className="h-3 w-3" />
+                      {item.category}
+                    </span>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-black/[0.1] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#121212]">
+                      <Calendar className="h-3 w-3 text-[#E84C22]" />
+                      {item.year}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Title & Intro Summary */}
@@ -123,7 +130,7 @@ export default function Leadership() {
           ))}
         </div>
 
-        {/* TIER 2: CAMPUS FEST & EXHIBITION LEADERSHIP (3-Column Grid) */}
+        {/* TIER 2: CAMPUS FEST & EXHIBITION LEADERSHIP */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {campusRoles.map((item, index) => (
             <motion.article
@@ -139,8 +146,8 @@ export default function Leadership() {
               className="group rounded-[24px] bg-white border border-black/[0.09] hover:border-[#E84C22]/40 shadow-[0_10px_30px_rgba(18,18,18,0.04)] hover:shadow-[0_16px_40px_rgba(232,76,34,0.08)] transition-all duration-300 p-6 flex flex-col justify-between"
             >
               <div className="space-y-4">
-                {/* Top Index & Role Badge */}
-                <div className="flex items-center justify-between gap-2">
+                {/* Top Row: Index + Role (Left) & Year Pill (Right) */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-8 w-9 items-center justify-center rounded-lg bg-[#FAF8F6] border border-black/[0.09] font-mono text-xs font-bold text-[#E84C22]">
                       {item.number}
@@ -150,8 +157,9 @@ export default function Leadership() {
                     </span>
                   </div>
 
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8F6] border border-black/[0.08] text-[#E84C22]">
-                    <Trophy className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F6] border border-black/[0.1] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#121212] shrink-0">
+                    <Calendar className="h-3 w-3 text-[#E84C22]" />
+                    {item.year}
                   </span>
                 </div>
 

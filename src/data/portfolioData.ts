@@ -103,6 +103,7 @@ export interface LeadershipItem {
   number: string;
   title: string;
   role: string;
+  year: string;
   category: "Community & Relief" | "Campus Leadership";
   organisation?: string;
   summary?: string;
@@ -958,6 +959,7 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
     number: "01",
     role: "Youth Convenor",
     title: "Kerala Flood Relief – Hyderabad Operations",
+    year: "2018 - 2019",
     category: "Community & Relief",
     summary:
       "Coordinated youth volunteers and relief contributions from Hyderabad to support flood-affected communities in Kerala.",
@@ -972,6 +974,7 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
     number: "02",
     role: "Youth Volunteer",
     title: "COVID-19 Relief & Community Support",
+    year: "2020 - 2023",
     category: "Community & Relief",
     summary:
       "Worked with the Telangana Association for Youth Seva as part of youth-led COVID-19 relief initiatives.",
@@ -985,7 +988,8 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
   {
     number: "03",
     role: "Fest Chairperson",
-    title: "Dastaan – National-Level Multifest",
+    title: "Dastaan - National-Level Multifest",
+    year: "2025 - 2026",
     category: "Campus Leadership",
     organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [
@@ -999,7 +1003,8 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
   {
     number: "04",
     role: "Overall Coordinator",
-    title: "Aarohan – Annual School Science Fest",
+    title: "Aarohan - Annual School Science Fest",
+    year: "2024 - 2025",
     category: "Campus Leadership",
     organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [
@@ -1011,7 +1016,8 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
   {
     number: "05",
     role: "Overall Coordinator",
-    title: "Prakalp – National Science Exhibition",
+    title: "Prakalp - National Science Exhibition",
+    year: "2025",
     category: "Campus Leadership",
     organisation: "Amrita Vishwa Vidyapeetham, Bengaluru",
     highlights: [

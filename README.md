@@ -1,50 +1,36 @@
-# Abhinav P Ajith — Personal Engineering Portfolio (Node.js / Next.js)
+# The Personal Portfolio 
 
-Built with **Node.js**, **Next.js 14 (Static Export)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**, and pre-configured for automated **GitHub Pages** deployment.
+A personal portfolio showcasing my professional experience, engineering projects, research publications, technical skills, and leadership experiences.
 
-## Pre-Configured Profile Details
-- **Name:** Abhinav P Ajith
-- **Education:** B.Tech in Electronics and Communication Engineering, Amrita Vishwa Vidyapeetham, Bengaluru
-- **GitHub:** https://github.com/abhinavpajith
-- **LinkedIn:** https://www.linkedin.com/in/abhinav-p-ajith-945042289
-- **Email:** abhinavachus@gmail.com
-
-> **Resume Setup:** Drop your PDF resume into `public/resume.pdf`. Until `public/resume.pdf` is added, clicking **Download Resume** automatically generates and downloads a clean text summary of your profile so there are no broken links.
+Built using **Next.js 14**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**, with automated deployment through **GitHub Actions**.
 
 ---
 
-## Local Development (Node.js 18+ / 20+)
+## Tech Stack
+
+- **Framework:** Next.js 14 (Static Export)
+- **Frontend:** React, TypeScript
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Runtime:** Node.js
+- **Deployment:** GitHub Pages, GitHub Actions
+
+---
+
+## Run Locally
+
+**Requirements:** Node.js and npm.
 
 ```bash
+# Clone the repository
+git clone [https://github.com/abhinavpajith/abhinavpajith-.git](https://github.com/abhinavpajith/abhinavpajith-.git)
+
+# Navigate to the project
+cd abhinavpajith-
+
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
-```
-
-Visit `http://localhost:3000` to inspect the portfolio locally.
-
-To test the production static build locally:
-
-```bash
-npm run build
-```
-
-This generates the static site inside `./out`.
-
----
-
-## Deploying to GitHub Pages
-
-This project includes `.github/workflows/deploy.yml`, which automatically detects whether your repository is a user root site (`abhinavpajith.github.io`) or a project subpath (`abhinavpajith.github.io/<repo-name>`) and configures `NEXT_PUBLIC_BASE_PATH` during CI build.
-
-1. Create a public GitHub repository (for example, `abhinavpajith.github.io` or `portfolio`).
-2. Push this folder to the `main` branch:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial Next.js engineering portfolio"
-   git branch -M main
-   git remote add origin https://github.com/abhinavpajith/<your-repo-name>.git
-   git push -u origin main
-   ```
-3. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. Your site will build and go live automatically.
